@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Expense</string>
-    <!-- Start.io Production Account ID & App ID -->
-    <string name="startio_account_id">190864385</string>
-    <string name="startio_app_id">210822948</string>
+    <!-- Unity Ads Production Game ID & Placement IDs -->
+    <string name="unity_game_id">800487248</string>
+    <string name="unity_banner_placement">BP_Banner_Android</string>
+    <string name="unity_interstitial_placement">BP_Interstitial_Android</string>
+    <string name="unity_rewarded_placement">BP_Rewarded_Android</string>
 </resources>

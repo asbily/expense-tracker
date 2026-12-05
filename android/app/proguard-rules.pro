@@ -3,8 +3,8 @@
     @android.webkit.JavascriptInterface <methods>;
 }
 
-# Start.io SDK rules
+# Unity Ads SDK rules
 -keepattributes Exceptions,InnerClasses,Signature,Deprecated,SourceFile,LineNumberTable
--dontwarn com.startapp.**
--keep class com.startapp.** { *; }
-
+-dontwarn com.unity3d.**
+-keep class com.unity3d.ads.** { *; }
+-keep class com.unity3d.services.** { *; }

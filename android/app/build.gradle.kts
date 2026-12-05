@@ -58,5 +58,5 @@ dependencies {
     implementation("androidx.webkit:webkit:1.11.0")
     implementation(platform("com.google.firebase:firebase-bom:33.5.1"))
     implementation("com.google.firebase:firebase-messaging-ktx")
-    implementation("com.startapp:inapp-sdk:5.2.6")
+    implementation("com.unity3d.ads:unity-ads:4.16.6")
 }

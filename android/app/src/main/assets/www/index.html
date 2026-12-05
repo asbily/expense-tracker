@@ -362,7 +362,280 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .app-bar-actions {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
+}
+
+.top-remove-ad-btn {
+  height: 28px;
+  padding: 0 10px 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, #161922 0%, #242936 100%);
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(15, 17, 24, 0.18);
+  transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+body.dark .top-remove-ad-btn {
+  background: linear-gradient(135deg, #1f2430 0%, #2b3140 100%);
+  border-color: rgba(226, 190, 116, 0.32);
+}
+
+.top-remove-ad-btn:active {
+  transform: scale(0.95);
+}
+
+.top-remove-ad-btn.is-active {
+  background: #0d7a4f;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(13, 122, 79, 0.25);
+}
+
+.top-remove-ad-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #e4bc72;
+}
+
+.top-remove-ad-btn.is-active svg {
+  color: #ffffff;
+}
+
+@media (max-width: 380px) {
+  .top-remove-ad-btn {
+    height: 26px;
+    padding: 0 8px 0 6px;
+    font-size: 10.5px;
+    gap: 4px;
+  }
+  .top-bar-inner .app-bar-actions .md-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Executive Obsidian Titanium Ad-Free Pass System */
+.exec-pass-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 20px 18px;
+  background:
+    radial-gradient(circle at 85% 18%, rgba(226, 190, 116, 0.14) 0%, transparent 52%),
+    linear-gradient(145deg, #101319 0%, #191e28 58%, #12151d 100%);
+  border: 1px solid rgba(226, 190, 116, 0.28);
+  color: #f8fafc;
+  box-shadow: 0 14px 32px rgba(7, 10, 17, 0.26);
+  margin-bottom: 16px;
+}
+
+.exec-pass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.05) 0%, transparent 42%);
+  pointer-events: none;
+}
+
+.exec-pass-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.exec-pass-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #e4bc72;
+}
+
+.exec-pass-tier {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(228, 188, 114, 0.12);
+  border: 1px solid rgba(228, 188, 114, 0.34);
+  color: #f0d295;
+}
+
+.exec-pass-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.exec-shield-emblem {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(228, 188, 114, 0.32);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #e8c37c;
+}
+
+.exec-pass-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.exec-pass-desc {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #a9b2c3;
+  margin-top: 12px;
+}
+
+.exec-pass-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 14px 0 12px;
+}
+
+.exec-pass-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.exec-pass-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exec-pass-step-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background-color 0.2s ease;
+}
+
+.exec-pass-step.filled .exec-pass-step-bar {
+  background: linear-gradient(90deg, #d7a855 0%, #f1d292 100%);
+}
+
+.exec-pass-step-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #8b94a6;
+  letter-spacing: 0.2px;
+}
+
+.exec-pass-step.filled .exec-pass-step-label {
+  color: #f0d295;
+}
+
+.exec-cta-btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  border: none;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-shadow: var(--elev-2);
+  transition: transform 0.14s ease, opacity 0.15s ease;
+}
+
+.exec-cta-btn:active {
+  transform: scale(0.985);
+}
+
+.exec-cta-btn:disabled {
+  opacity: 0.6;
+}
+
+.exec-ad-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid currentColor;
+  opacity: 0.85;
+  letter-spacing: 0.5px;
+}
+
+.exec-secondary-link {
+  width: 100%;
+  margin-top: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.adfree-method-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--md-on-surface-variant);
+  margin: 4px 0 8px;
+}
+
+.adfree-method-card {
+  background: var(--md-surface-container-lowest);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--elev-1);
+}
+
+.adfree-method-desc {
+  font-size: 13.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--md-on-surface);
+  margin-bottom: 14px;
+}
+
+.adfree-more-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #14171f 0%, #232834 100%);
+  border: 1px solid rgba(228, 188, 114, 0.3);
+  color: #e4bc72;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
 .md-icon-btn {
@@ -1684,6 +1957,77 @@ main {
   }
 }
 
+/* Adsterra 320x50 Bottom Banner Bar */
+.adsterra-banner-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: calc(52px + env(safe-area-inset-bottom));
+  padding: 1px 0 env(safe-area-inset-bottom);
+  background: var(--md-surface-container-low);
+  border-top: 1px solid var(--md-outline-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 29;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.adsterra-banner-inner {
+  width: 320px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+body.has-html-banner .adsterra-banner-bar {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 31;
+}
+
+body.html-banner-hidden .adsterra-banner-bar {
+  display: none;
+}
+
+body.has-html-banner .android-shell {
+  padding-bottom: calc(132px + env(safe-area-inset-bottom));
+}
+
+body.has-html-banner .android-bottom-nav {
+  bottom: calc(52px + env(safe-area-inset-bottom));
+  height: 68px;
+  padding-bottom: 0;
+}
+
+body.has-html-banner .android-fab {
+  bottom: calc(136px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 520px) {
+  .adsterra-banner-bar {
+    bottom: 16px;
+    height: 52px;
+    padding-bottom: 0;
+    border-radius: 0 0 28px 28px;
+  }
+  body.has-html-banner .android-bottom-nav {
+    bottom: 68px;
+    border-radius: 0;
+  }
+  body.has-html-banner .android-fab {
+    bottom: 150px;
+  }
+}
+
 .nav-dest {
   border: none;
   background: transparent;
@@ -2774,7 +3118,7 @@ body.dark .snackbar-action {
     box-shadow: none !important;
     padding-bottom: 0 !important;
   }
-  .top-app-bar, .android-bottom-nav, .android-fab, .chip-strip, .m3-search-bar, #pinLockScreen, .sheet-scrim {
+  .top-app-bar, .android-bottom-nav, .android-fab, .adsterra-banner-bar, .chip-strip, .m3-search-bar, #pinLockScreen, .sheet-scrim {
     display: none !important;
   }
   .view-section {
@@ -2856,6 +3200,15 @@ body.dark .snackbar-action {
       </div>
 
       <div class="app-bar-actions">
+        <!-- Quick Remove AD Pill Button -->
+        <button type="button" class="top-remove-ad-btn ripple-host" id="topRemoveAdBtn" onclick="openRemoveAdSheet()" aria-label="Remove Ads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+          <span id="topRemoveAdLabel">Remove AD</span>
+        </button>
+
         <!-- Notification Bell Button -->
         <button class="md-icon-btn ripple-host" onclick="openNotificationsSheet()" aria-label="Notifications" title="Notifications">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -3617,6 +3970,29 @@ body.dark .snackbar-action {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;color:var(--md-outline)"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
       </div>
+
+      <div id="moreAdFreeSection">
+        <div class="section-header">
+          <h2 class="section-title">Ad-Free VIP Pass</h2>
+        </div>
+        <div class="m3-card" style="padding:8px 14px">
+          <div class="tx-card ripple-host" id="moreAdFreeGiftRow" style="border:none;box-shadow:none;padding:10px 4px" onclick="switchView('adfree-gift')">
+            <div class="adfree-more-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <line x1="9" y1="9" x2="15" y2="15"/>
+              </svg>
+            </div>
+            <div class="tx-center">
+              <div class="tx-name">Get a 24-hour ad-free gift</div>
+              <div class="tx-sub" id="moreAdFreeSub">Watch 3 rewarded videos for 24h full ad-free access · 0/3</div>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;color:var(--md-outline)"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="moreMrecSlot" style="display:none;height:286px;margin-top:14px;border-radius:18px"></div>
     </section>
 
     <!-- ====================================================================
@@ -3965,6 +4341,62 @@ body.dark .snackbar-action {
       </div>
     </section>
 
+    <!-- ====================================================================
+         SUB-VIEW I: GET A 24-HOUR AD-FREE GIFT
+         ==================================================================== -->
+    <section class="view-section" id="view-adfree-gift">
+      <div class="exec-pass-card">
+        <div class="exec-pass-top">
+          <span class="exec-pass-kicker">ASBILY AD-FREE PASS</span>
+          <span class="exec-pass-tier" id="adFreeGiftTierBadge">VIP 24H</span>
+        </div>
+        <div class="exec-pass-header">
+          <div class="exec-shield-emblem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+          </div>
+          <div>
+            <div class="exec-pass-title">24-Hour Ad-Free Access</div>
+            <div class="sub-note" id="adFreeGiftStatusNote" style="color:#b8c0d0;margin-top:3px">Watch 3 rewarded videos to disable all ads</div>
+          </div>
+        </div>
+        <div class="exec-pass-divider"></div>
+        <div class="exec-pass-steps" id="adFreeGiftDots">
+          <div class="exec-pass-step">
+            <div class="exec-pass-step-bar"></div>
+            <span class="exec-pass-step-label">Video 1</span>
+          </div>
+          <div class="exec-pass-step">
+            <div class="exec-pass-step-bar"></div>
+            <span class="exec-pass-step-label">Video 2</span>
+          </div>
+          <div class="exec-pass-step">
+            <div class="exec-pass-step-bar"></div>
+            <span class="exec-pass-step-label">Video 3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="adfree-method-label">Method 01 · Full 24-Hour VIP Pass</div>
+      <div class="adfree-method-card">
+        <div class="adfree-method-desc">Complete 3 rewarded videos to unlock 24 hours of uninterrupted, ad-free financial tracking across all screens.</div>
+        <button type="button" class="exec-cta-btn ripple-host" id="adFreeGift24Btn" onclick="requestRewardedAdFree('adfree_24h_step')">
+          <span class="exec-ad-tag">AD</span>
+          <span>Watch Video (0/3)</span>
+        </button>
+      </div>
+
+      <div class="adfree-method-label">Method 02 · Quick 10-Minute Pause</div>
+      <div class="adfree-method-card">
+        <div class="adfree-method-desc">Need a brief ad-free session right away? Watch 1 short video for 10 minutes without banners or interstitials.</div>
+        <button type="button" class="m3-btn-tonal ripple-host" id="adFreeGift10mBtn" style="width:100%;min-height:46px;border-radius:14px;font-weight:700" onclick="requestRewardedAdFree('adfree_10m')">
+          Activate 10 Min Ad-Free &rarr;
+        </button>
+      </div>
+    </section>
+
   </main>
 
   <!-- EXTENDED ANDROID FLOATING ACTION BUTTON (FAB) -->
@@ -4023,6 +4455,22 @@ body.dark .snackbar-action {
       <span class="nav-label">More</span>
     </button>
   </nav>
+
+  <!-- ADSTERRA 320x50 BOTTOM BANNER -->
+  <div id="adsterraBannerBar" class="adsterra-banner-bar" aria-label="Advertisement">
+    <div class="adsterra-banner-inner" id="adsterraBannerInner">
+      <script>
+        atOptions = {
+          'key' : 'c826969c9327ec6a02cd195155bb56fd',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script src="https://www.highrevenueformat.com/c826969c9327ec6a02cd195155bb56fd/invoke.js"></script>
+    </div>
+  </div>
 </div>
 
 <!-- ========================================================================
@@ -4645,6 +5093,54 @@ body.dark .snackbar-action {
   </div>
 </div>
 
+<!-- ========================================================================
+     BOTTOM SHEET 18: REMOVE AD (10-MIN INSTANT PASS POPUP)
+     ======================================================================== -->
+<div class="sheet-scrim" id="removeAdSheetScrim" onclick="onScrimClick(event, 'removeAdSheetScrim')">
+  <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="removeAdSheetOffer">
+    <div class="sheet-drag-zone" data-sheet="removeAdSheetScrim"><div class="sheet-handle"></div></div>
+    <div class="sheet-header" style="margin-bottom:12px">
+      <div>
+        <h2 class="sheet-title" id="removeAdSheetTitle">Ad-Free Priority Pass</h2>
+        <div class="sub-note" id="removeAdSheetSub" style="margin-top:2px">Instant uninterrupted session</div>
+      </div>
+      <button type="button" class="md-icon-btn compact" onclick="closeSheet('removeAdSheetScrim')" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="exec-pass-card" style="margin-bottom:16px">
+      <div class="exec-pass-top">
+        <span class="exec-pass-kicker">INSTANT SESSION SHIELD</span>
+        <span class="exec-pass-tier" id="removeAdSheetTier">1 VIDEO</span>
+      </div>
+      <div class="exec-pass-header">
+        <div class="exec-shield-emblem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <div>
+          <div class="exec-pass-title" id="removeAdSheetOffer">10 Minutes Ad-Free</div>
+          <div style="font-size:12px;color:#b8c0d0;margin-top:3px">Banners &amp; full-screen ads paused</div>
+        </div>
+      </div>
+      <p class="exec-pass-desc" style="margin-bottom:0">Watch one short video advertisement to immediately suspend all ads across Asbily Expense Tracker.</p>
+    </div>
+
+    <button type="button" class="exec-cta-btn ripple-host" id="removeAdSheetBtn" onclick="requestRewardedAdFree('adfree_10m')">
+      <span class="exec-ad-tag">AD</span>
+      <span id="removeAdSheetBtnText">Activate 10 Min Pass</span>
+    </button>
+
+    <button type="button" class="exec-secondary-link ripple-host" id="removeAdAltLink" onclick="closeSheet('removeAdSheetScrim'); switchView('adfree-gift', { ensureMoreParent: true });">
+      <span id="removeAdAltText">Unlock 24-hour full ad-free gift (0/3 videos)</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;color:var(--md-outline)"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</div>
+
 <div class="md-snackbar" id="mdSnackbar" role="status" aria-live="polite">
   <span id="mdSnackbarText"></span>
   <button type="button" class="snackbar-action" id="mdSnackbarAction" style="display:none"></button>
@@ -4909,13 +5405,15 @@ function readSettings() {
       secQuestion: typeof raw.secQuestion === "string" ? raw.secQuestion : "",
       secAnswer: typeof raw.secAnswer === "string" ? raw.secAnswer : "",
       autoLockMins: Number.isFinite(Number(raw.autoLockMins)) ? Number(raw.autoLockMins) : 0,
-      mobileNotifs: raw.mobileNotifs !== undefined ? Boolean(raw.mobileNotifs) : true
+      mobileNotifs: raw.mobileNotifs !== undefined ? Boolean(raw.mobileNotifs) : true,
+      adFreeUntil: Number.isFinite(Number(raw.adFreeUntil)) && Number(raw.adFreeUntil) > 0 ? Number(raw.adFreeUntil) : 0,
+      adFreeGiftProgress: Number.isFinite(Number(raw.adFreeGiftProgress)) ? Math.max(0, Math.min(2, Math.floor(Number(raw.adFreeGiftProgress)))) : 0
     };
   } catch {
     return {
       currency: "BDT", numFormat: "bn", dark: false, haptics: true, hideBalances: false, accent: "obsidian",
       budget: 0, categoryBudgets: {}, pin: "", secQuestion: "", secAnswer: "", autoLockMins: 0,
-      mobileNotifs: true
+      mobileNotifs: true, adFreeUntil: 0, adFreeGiftProgress: 0
     };
   }
 }
@@ -5051,6 +5549,8 @@ function openSheet(scrimId) {
         nextState.depth += 1;
         history.pushState(nextState, "", location.href);
       }
+      scheduleMoreMrecSync();
+      syncAndroidUiBusyState();
     }
   }
 }
@@ -5087,6 +5587,8 @@ function closeSheet(scrimId, opts = {}) {
       }
     });
   }
+  scheduleMoreMrecSync();
+  syncAndroidUiBusyState();
 }
 
 function getTopOpenSheetId() {
@@ -6459,10 +6961,11 @@ const VIEW_TITLES = {
   goals: "Savings Goals",
   deleted: "Deleted",
   help: "Help & Guide",
-  about: "About"
+  about: "About",
+  "adfree-gift": "24-Hour Ad-Free Gift"
 };
 
-const SUB_VIEWS = ["categories", "recurring", "wallets", "loans", "goals", "deleted", "help", "about"];
+const SUB_VIEWS = ["categories", "recurring", "wallets", "loans", "goals", "deleted", "help", "about", "adfree-gift"];
 
 function applyViewUI(viewName, direction = "tab") {
   currentView = viewName;
@@ -6480,6 +6983,10 @@ function applyViewUI(viewName, direction = "tab") {
   document.getElementById("topBackBtn").style.display = showBackBtn ? "grid" : "none";
   document.getElementById("topBrandLogo").style.display = showBackBtn ? "none" : "grid";
   document.getElementById("topAppBarTitle").textContent = VIEW_TITLES[viewName] || "Asbily";
+  const topRemoveBtn = document.getElementById("topRemoveAdBtn");
+  if (topRemoveBtn) {
+    topRemoveBtn.style.display = viewName === "adfree-gift" ? "none" : "inline-flex";
+  }
 
   const activeNav = SUB_VIEWS.includes(viewName) ? "more" : viewName;
   document.querySelectorAll(".nav-dest").forEach(btn => {
@@ -6492,6 +6999,7 @@ function applyViewUI(viewName, direction = "tab") {
 
   renderAll();
   window.scrollTo({ top: 0, behavior: "auto" });
+  scheduleMoreMrecSync();
   if (typeof window.gtag === "function") {
     window.gtag("event", "page_view", {
       page_title: VIEW_TITLES[viewName] || "Asbily",
@@ -7251,7 +7759,391 @@ function applyTitleSuggestion(idx) {
 }
 
 let sessionTxAdCounter = 0;
+let androidMrecReady = false;
+let rewardedAdBusy = false;
+let mrecSyncRaf = 0;
+
+let clearingExpiredAdFree = false;
+
+function isAdFreePassActive() {
+  const until = Number(settings && settings.adFreeUntil || 0);
+  if (until > Date.now()) return true;
+  if (until > 0 && !clearingExpiredAdFree) {
+    clearingExpiredAdFree = true;
+    try {
+      settings.adFreeUntil = 0;
+      persistAll();
+      syncAndroidAdPreferences();
+    } finally {
+      clearingExpiredAdFree = false;
+    }
+  }
+  return false;
+}
+
+function isUiBusyForNonRewardedAds() {
+  const lockEl = document.getElementById("pinLockScreen");
+  const isLocked = Boolean(lockEl && lockEl.classList.contains("active"));
+  const hasSheetOpen = Boolean(document.querySelector(".sheet-scrim.open"));
+  return isLocked || hasSheetOpen || Boolean(activeFileOp);
+}
+
+function syncAndroidUiBusyState() {
+  try {
+    if (window.Android && typeof window.Android.setUiBusyState === "function") {
+      const hasSheetOpen = Boolean(document.querySelector(".sheet-scrim.open"));
+      window.Android.setUiBusyState(hasSheetOpen || Boolean(activeFileOp));
+    }
+  } catch {}
+}
+
+let lastReportedHtmlBannerActive = null;
+
+function notifyHtmlBannerToAndroid(active) {
+  const normalized = Boolean(active);
+  if (lastReportedHtmlBannerActive === normalized) return;
+  lastReportedHtmlBannerActive = normalized;
+  try {
+    if (window.Android && typeof window.Android.setHtmlBannerActive === "function") {
+      window.Android.setHtmlBannerActive(normalized);
+    }
+  } catch {}
+}
+
+function hasAdsterraBannerRendered() {
+  const inner = document.getElementById("adsterraBannerInner");
+  if (!inner) return false;
+  const els = inner.querySelectorAll("iframe, img, a, ins, div, canvas, video, svg");
+  for (let i = 0; i < els.length; i += 1) {
+    const rect = els[i].getBoundingClientRect();
+    if (rect && rect.width >= 100 && rect.height >= 20) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function reloadHtmlAdsterraBannerIfEmpty() {
+  const inner = document.getElementById("adsterraBannerInner");
+  if (!inner || inner.children.length > 0) return;
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+  window.atOptions = {
+    key: "c826969c9327ec6a02cd195155bb56fd",
+    format: "iframe",
+    height: 50,
+    width: 320,
+    params: {}
+  };
+  const s = document.createElement("script");
+  s.src = "https://www.highrevenueformat.com/c826969c9327ec6a02cd195155bb56fd/invoke.js";
+  s.async = true;
+  inner.appendChild(s);
+  setTimeout(() => syncHtmlAdsterraBanner(false), 1200);
+  setTimeout(() => syncHtmlAdsterraBanner(true), 4500);
+}
+
+function syncHtmlAdsterraBanner(finalCheck = false) {
+  const bar = document.getElementById("adsterraBannerBar");
+  const inner = document.getElementById("adsterraBannerInner");
+  if (!bar || !inner || !document.body) return;
+
+  if (isAdFreePassActive()) {
+    document.body.classList.remove("has-html-banner");
+    document.body.classList.add("html-banner-hidden");
+    inner.innerHTML = "";
+    notifyHtmlBannerToAndroid(false);
+    scheduleMoreMrecSync();
+    return;
+  }
+
+  if (inner.children.length === 0) {
+    document.body.classList.remove("html-banner-hidden");
+    reloadHtmlAdsterraBannerIfEmpty();
+  }
+
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    document.body.classList.remove("has-html-banner");
+    document.body.classList.add("html-banner-hidden");
+    notifyHtmlBannerToAndroid(false);
+    scheduleMoreMrecSync();
+    return;
+  }
+
+  if (hasAdsterraBannerRendered()) {
+    document.body.classList.remove("html-banner-hidden");
+    document.body.classList.add("has-html-banner");
+    notifyHtmlBannerToAndroid(true);
+    scheduleMoreMrecSync();
+  } else if (finalCheck) {
+    document.body.classList.remove("has-html-banner");
+    document.body.classList.add("html-banner-hidden");
+    notifyHtmlBannerToAndroid(false);
+    scheduleMoreMrecSync();
+  }
+}
+
+function initHtmlAdsterraBannerWatcher() {
+  const inner = document.getElementById("adsterraBannerInner");
+  if (!inner) return;
+  syncHtmlAdsterraBanner(false);
+  if (typeof MutationObserver === "function") {
+    const observer = new MutationObserver(() => {
+      syncHtmlAdsterraBanner(false);
+    });
+    observer.observe(inner, { childList: true, subtree: true, attributes: true });
+  }
+  setTimeout(() => syncHtmlAdsterraBanner(false), 900);
+  setTimeout(() => syncHtmlAdsterraBanner(false), 2200);
+  setTimeout(() => syncHtmlAdsterraBanner(true), 4500);
+}
+
+function syncAndroidAdPreferences() {
+  try {
+    const lockEl = document.getElementById("pinLockScreen");
+    const isLocked = Boolean(lockEl && lockEl.classList.contains("active"));
+    if (window.Android && typeof window.Android.setPinLockState === "function") {
+      window.Android.setPinLockState(isLocked);
+    }
+    syncAndroidUiBusyState();
+    if (window.Android && typeof window.Android.setAdFreeUntil === "function") {
+      window.Android.setAdFreeUntil(Number(settings && settings.adFreeUntil || 0));
+    }
+    if (window.Android && typeof window.Android.isMrecReady === "function") {
+      androidMrecReady = Boolean(window.Android.isMrecReady());
+    }
+    syncHtmlAdsterraBanner(false);
+  } catch {}
+}
+
+function syncAndroidPinLockState(locked) {
+  try {
+    if (window.Android && typeof window.Android.setPinLockState === "function") {
+      window.Android.setPinLockState(Boolean(locked));
+    }
+  } catch {}
+  scheduleMoreMrecSync();
+}
+
+let adFreeCountdownTimer = 0;
+
+function formatAdFreeRemaining(msRemaining) {
+  const mins = Math.max(1, Math.ceil(msRemaining / 60000));
+  const hrs = Math.floor(mins / 60);
+  const remMins = mins % 60;
+  return hrs > 0 ? `${hrs}h ${remMins}m` : `${mins}m`;
+}
+
+function ensureAdFreeCountdownTicker() {
+  if (isAdFreePassActive()) {
+    if (!adFreeCountdownTimer) {
+      adFreeCountdownTimer = setInterval(() => {
+        if (!isAdFreePassActive()) {
+          clearInterval(adFreeCountdownTimer);
+          adFreeCountdownTimer = 0;
+        }
+        renderAdFreeCardUI();
+      }, 15000);
+    }
+  } else if (adFreeCountdownTimer) {
+    clearInterval(adFreeCountdownTimer);
+    adFreeCountdownTimer = 0;
+  }
+}
+
+function renderAdFreeCardUI() {
+  ensureAdFreeCountdownTicker();
+  const now = Date.now();
+  const until = Number(settings && settings.adFreeUntil || 0);
+  const active = until > now;
+  const remLabel = active ? formatAdFreeRemaining(until - now) : "";
+  const progress = Math.max(0, Math.min(2, Math.floor(Number(settings && settings.adFreeGiftProgress) || 0)));
+
+  const topBtn = document.getElementById("topRemoveAdBtn");
+  const topLabel = document.getElementById("topRemoveAdLabel");
+  if (topBtn && topLabel) {
+    topBtn.classList.toggle("is-active", active);
+    topLabel.textContent = active ? `Ad-Free · ${remLabel}` : "Remove AD";
+  }
+
+  const sub = document.getElementById("moreAdFreeSub");
+  if (sub) {
+    sub.textContent = active
+      ? `Ad-Free VIP active · ${remLabel} remaining`
+      : `Watch 3 rewarded videos for 24h full ad-free access · ${progress}/3`;
+  }
+
+  const statusNote = document.getElementById("adFreeGiftStatusNote");
+  const tierBadge = document.getElementById("adFreeGiftTierBadge");
+  if (statusNote) {
+    statusNote.textContent = active
+      ? `Active now · ${remLabel} remaining`
+      : `${progress} of 3 videos completed`;
+  }
+  if (tierBadge) {
+    tierBadge.textContent = active ? "ACTIVE" : "VIP 24H";
+  }
+
+  const dotsWrap = document.getElementById("adFreeGiftDots");
+  if (dotsWrap) {
+    const steps = dotsWrap.querySelectorAll(".exec-pass-step");
+    steps.forEach((stepEl, idx) => stepEl.classList.toggle("filled", idx < progress));
+  }
+
+  const gift24Btn = document.getElementById("adFreeGift24Btn");
+  if (gift24Btn) {
+    gift24Btn.disabled = rewardedAdBusy;
+    gift24Btn.innerHTML = rewardedAdBusy
+      ? `<span class="exec-ad-tag">AD</span><span>Loading Ad...</span>`
+      : `<span class="exec-ad-tag">AD</span><span>${active ? `Extend +24h (${progress}/3)` : `Watch Video (${progress}/3)`}</span>`;
+  }
+
+  const gift10mBtn = document.getElementById("adFreeGift10mBtn");
+  if (gift10mBtn) {
+    gift10mBtn.disabled = rewardedAdBusy;
+    gift10mBtn.textContent = rewardedAdBusy ? "Loading Ad..." : (active ? "Extend +10 Min →" : "Activate 10 Min Ad-Free →");
+  }
+
+  const sheetTitle = document.getElementById("removeAdSheetTitle");
+  const sheetSub = document.getElementById("removeAdSheetSub");
+  const sheetOffer = document.getElementById("removeAdSheetOffer");
+  const sheetTier = document.getElementById("removeAdSheetTier");
+  const sheetBtn = document.getElementById("removeAdSheetBtn");
+  const sheetBtnText = document.getElementById("removeAdSheetBtnText");
+  const altText = document.getElementById("removeAdAltText");
+  if (sheetTitle && sheetSub && sheetOffer) {
+    if (active) {
+      sheetTitle.textContent = "Ad-Free Pass Active";
+      sheetSub.textContent = `${remLabel} remaining`;
+      sheetOffer.textContent = "+10 Minutes Extension";
+    } else {
+      sheetTitle.textContent = "Ad-Free Priority Pass";
+      sheetSub.textContent = "Instant uninterrupted session";
+      sheetOffer.textContent = "10 Minutes Ad-Free";
+    }
+  }
+  if (sheetTier) {
+    sheetTier.textContent = active ? "ACTIVE" : "1 VIDEO";
+  }
+  if (sheetBtn && sheetBtnText) {
+    sheetBtn.disabled = rewardedAdBusy;
+    sheetBtnText.textContent = rewardedAdBusy ? "Loading Ad..." : (active ? "Extend +10 Min Pass" : "Activate 10 Min Pass");
+  }
+  if (altText) {
+    altText.textContent = `Unlock 24-hour full ad-free gift (${progress}/3 videos)`;
+  }
+}
+
+function openRemoveAdSheet() {
+  renderAdFreeCardUI();
+  openSheet("removeAdSheetScrim");
+}
+
+function syncMoreMrecSlotNow() {
+  mrecSyncRaf = 0;
+  const slot = document.getElementById("moreMrecSlot");
+  if (!slot) return;
+  const hasBridge = Boolean(window.Android && typeof window.Android.syncMrecSlot === "function");
+  if (!hasBridge) {
+    slot.style.display = "none";
+    return;
+  }
+  const adFree = isAdFreePassActive();
+  const lockScreen = document.getElementById("pinLockScreen");
+  const isLocked = Boolean(lockScreen && lockScreen.classList.contains("active"));
+  const hasSheetOpen = Boolean(document.querySelector(".sheet-scrim.open"));
+  const showSlot = currentView === "more" && androidMrecReady && !adFree;
+
+  slot.style.display = showSlot ? "block" : "none";
+  if (!showSlot || isLocked || hasSheetOpen) {
+    try { window.Android.syncMrecSlot(false, 0, 0, 0, window.devicePixelRatio || 1); } catch {}
+    return;
+  }
+
+  const slotRect = slot.getBoundingClientRect();
+  const headerEl = document.querySelector(".top-app-bar");
+  const navEl = document.querySelector(".android-bottom-nav");
+  const headerBottom = headerEl ? headerEl.getBoundingClientRect().bottom : 56;
+  const navTop = navEl ? navEl.getBoundingClientRect().top : (window.innerHeight - 64);
+  try {
+    window.Android.syncMrecSlot(true, slotRect.top, headerBottom, navTop, window.devicePixelRatio || 1);
+  } catch {}
+}
+
+function scheduleMoreMrecSync() {
+  if (mrecSyncRaf) return;
+  mrecSyncRaf = (typeof requestAnimationFrame === "function")
+    ? requestAnimationFrame(syncMoreMrecSlotNow)
+    : setTimeout(syncMoreMrecSlotNow, 16);
+}
+
+window.onAndroidMrecReady = function (ready) {
+  androidMrecReady = Boolean(ready);
+  scheduleMoreMrecSync();
+};
+
+function requestRewardedAdFree(mode = "adfree_24h_step") {
+  if (rewardedAdBusy) return;
+  if (!window.Android || typeof window.Android.showRewardedAd !== "function") {
+    showSnackbar("Video rewards are available in the Android app.");
+    return;
+  }
+  haptic(10);
+  rewardedAdBusy = true;
+  renderAdFreeCardUI();
+  try {
+    window.Android.showRewardedAd(String(mode || "adfree_24h_step"));
+  } catch {
+    rewardedAdBusy = false;
+    renderAdFreeCardUI();
+    showSnackbar("Unable to load video ad right now.");
+  }
+}
+
+window.onAndroidRewardedAdResult = function (rewarded, key, reason) {
+  rewardedAdBusy = false;
+  if (rewarded) {
+    const baseMs = Math.max(Date.now(), Number(settings && settings.adFreeUntil || 0));
+    if (key === "adfree_10m") {
+      settings.adFreeUntil = baseMs + 10 * 60 * 1000;
+      persistAll();
+      syncAndroidAdPreferences();
+      renderAdFreeCardUI();
+      scheduleMoreMrecSync();
+      closeSheet("removeAdSheetScrim");
+      haptic(14);
+      showSnackbar("10 minutes Ad-Free time unlocked!");
+      return;
+    }
+
+    const nextProgress = Math.max(0, Math.floor(Number(settings && settings.adFreeGiftProgress) || 0)) + 1;
+    if (nextProgress >= 3 || key === "adfree_24h") {
+      settings.adFreeGiftProgress = 0;
+      settings.adFreeUntil = baseMs + 24 * 60 * 60 * 1000;
+      persistAll();
+      syncAndroidAdPreferences();
+      renderAdFreeCardUI();
+      scheduleMoreMrecSync();
+      haptic(18);
+      showSnackbar("24-hour VIP Ad-Free unlocked!");
+    } else {
+      settings.adFreeGiftProgress = nextProgress;
+      persistAll();
+      renderAdFreeCardUI();
+      haptic(12);
+      showSnackbar(`Video ${nextProgress}/3 completed! Watch ${3 - nextProgress} more for 24h Ad-Free.`);
+    }
+    return;
+  }
+  renderAdFreeCardUI();
+  if (reason === "cancelled") {
+    showSnackbar("Watch the full video ad to claim your reward.");
+  } else {
+    showSnackbar("No video ad available right now. Please try again shortly.");
+  }
+};
+
 function notifyAndroidAdMoment(trigger) {
+  if (isAdFreePassActive() || isUiBusyForNonRewardedAds()) return;
   try {
     if (window.Android && typeof window.Android.maybeShowInterstitial === "function") {
       window.Android.maybeShowInterstitial(String(trigger || ""));
@@ -9091,6 +9983,7 @@ function lockAppNow() {
 
   updatePinDots();
   document.getElementById("pinLockScreen").classList.add("active");
+  syncAndroidPinLockState(true);
 }
 
 function togglePinLockSetting(enabled) {
@@ -9109,6 +10002,7 @@ function togglePinLockSetting(enabled) {
 
     updatePinDots();
     document.getElementById("pinLockScreen").classList.add("active");
+    syncAndroidPinLockState(true);
   } else {
     settings.pin = "";
     settings.secQuestion = "";
@@ -9123,6 +10017,7 @@ function togglePinLockSetting(enabled) {
 
 function cancelPinSetup() {
   document.getElementById("pinLockScreen").classList.remove("active");
+  syncAndroidPinLockState(false);
   renderSettingsUI();
 }
 
@@ -9167,6 +10062,7 @@ function evaluatePinBuffer() {
     if (pinBuffer === settings.pin) {
       haptic(12);
       document.getElementById("pinLockScreen").classList.remove("active");
+      syncAndroidPinLockState(false);
       pinBuffer = "";
       resetAutoLockTimer();
     } else {
@@ -9186,6 +10082,7 @@ function evaluatePinBuffer() {
       haptic(12);
       pendingPinToSave = pinBuffer;
       document.getElementById("pinLockScreen").classList.remove("active");
+      syncAndroidPinLockState(false);
       document.getElementById("secAnswerField").value = "";
       openSheet("pinSetupSecurityScrim");
     } else {
@@ -9236,6 +10133,7 @@ function verifySecurityAnswer() {
     persistAll();
     closeSheet("pinRecoveryScrim");
     document.getElementById("pinLockScreen").classList.remove("active");
+    syncAndroidPinLockState(false);
     renderSettingsUI();
     showSnackbar("Identity verified! PIN has been removed.");
   } else {
@@ -9326,6 +10224,8 @@ function renderSettingsUI() {
       window.Android.setAdTheme(Boolean(settings.dark));
     }
   } catch {}
+  renderAdFreeCardUI();
+  scheduleMoreMrecSync();
 
   document.getElementById("settingDarkSwitch").checked = settings.dark;
   const hapEl = document.getElementById("settingHapticSwitch");
@@ -9664,9 +10564,11 @@ function acquireFileOpLock(kind) {
   const timerId = setTimeout(() => {
     if (activeFileOp && activeFileOp.token === opToken) {
       activeFileOp = null;
+      syncAndroidUiBusyState();
     }
   }, FILE_OP_TIMEOUT_MS);
   activeFileOp = { kind, token: opToken, timerId, pendingBridge: false };
+  syncAndroidUiBusyState();
   return true;
 }
 
@@ -9677,6 +10579,7 @@ function releaseFileOpLock() {
     clearTimeout(activeFileOp.timerId);
     activeFileOp = null;
   }
+  syncAndroidUiBusyState();
 }
 
 window.addEventListener("focus", () => {
@@ -11779,9 +12682,14 @@ renderSettingsUI();
 syncOfflineBanner();
 syncUpdateStatusLabels();
 initPinGate();
+syncAndroidAdPreferences();
+initHtmlAdsterraBannerWatcher();
 renderAll();
 handleLaunchShortcuts();
 notifyMobileForFinancialState({ includeRecurring: true });
+window.addEventListener("scroll", scheduleMoreMrecSync, { passive: true });
+window.addEventListener("resize", scheduleMoreMrecSync, { passive: true });
+window.addEventListener("offline", () => syncHtmlAdsterraBanner(true));
 setTimeout(() => {
   if (typeof navigator === "undefined" || navigator.onLine !== false) {
     checkForAppUpdates(false);
