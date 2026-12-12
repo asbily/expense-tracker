@@ -14,6 +14,9 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.media.AudioAttributes
 import android.media.RingtoneManager
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -64,10 +67,12 @@ import com.unity3d.services.banners.UnityBannerSize
 import org.json.JSONObject
 import java.nio.charset.StandardCharsets
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.ceil
 
 class MainActivity : AppCompatActivity() {
 
+    private lateinit var rootContainer: FrameLayout
     private lateinit var webView: WebView
     private lateinit var webViewArea: FrameLayout
     private lateinit var contentColumn: LinearLayout
@@ -78,10 +83,17 @@ class MainActivity : AppCompatActivity() {
     private lateinit var mrecLabelView: TextView
     private lateinit var mrecHolder: FrameLayout
     private lateinit var splashOverlay: FrameLayout
+    private var splashTitleView: TextView? = null
+    private var splashSubtitleView: TextView? = null
+    private var splashSpinner: ProgressBar? = null
     private val mainHandler = Handler(Looper.getMainLooper())
     private var splashDismissed = false
     private val splashTimeoutRunnable = Runnable { dismissSplashOverlay(immediate = false) }
     private var fileChooserCallback: ValueCallback<Array<Uri>>? = null
+    private var connectivityManager: ConnectivityManager? = null
+    private var networkCallback: ConnectivityManager.NetworkCallback? = null
+    private var networkCallbackRegistered = false
+    private var fcmInitialized = false
 
     private var unityInitialized = false
     private var unityBannerPlacement = "BP_Banner_Android"
@@ -122,6 +134,9 @@ class MainActivity : AppCompatActivity() {
     private var isPinLockedFromWeb = false
     private var isWebUiBusyFromWeb = false
     private var webBootSettled = false
+    private var pendingNotifView = ""
+    private var pendingNotifAction = ""
+    private val notifIdSeq = AtomicInteger(100)
     private var adFreeUntilEpochMs = 0L
     private val appStartElapsedMs = SystemClock.elapsedRealtime()
     private var lastInterstitialShownElapsedMs = 0L
@@ -156,6 +171,7 @@ class MainActivity : AppCompatActivity() {
         private const val MAX_REWARDED_RETRIES = 2
         private const val PREFS_ADS = "asbily_ads_prefs"
         private const val KEY_AD_FREE_UNTIL = "ad_free_until_ms"
+        private const val KEY_AD_DARK = "ad_dark_theme"
         private val unityProcessConfigured = AtomicBoolean(false)
     }
 
@@ -167,11 +183,17 @@ class MainActivity : AppCompatActivity() {
         createNotificationChannel()
         registerActivityLaunchers()
 
-        adFreeUntilEpochMs = getSharedPreferences(PREFS_ADS, Context.MODE_PRIVATE)
-            .getLong(KEY_AD_FREE_UNTIL, 0L)
+        val adPrefs = getSharedPreferences(PREFS_ADS, Context.MODE_PRIVATE)
+        adFreeUntilEpochMs = adPrefs.getLong(KEY_AD_FREE_UNTIL, 0L)
+        isAdDarkTheme = adPrefs.getBoolean(KEY_AD_DARK, false)
 
-        val rootContainer = FrameLayout(this).apply {
-            setBackgroundColor(Color.parseColor("#F8F9FB"))
+        val initialBgColor = Color.parseColor(if (isAdDarkTheme) "#0F1115" else "#F8F9FB")
+        val initialCardColor = Color.parseColor(if (isAdDarkTheme) "#161920" else "#FFFFFF")
+        val initialLabelColor = Color.parseColor(if (isAdDarkTheme) "#9CA3AF" else "#6B7280")
+        val initialDividerColor = Color.parseColor(if (isAdDarkTheme) "#22262E" else "#E5E7EB")
+
+        rootContainer = FrameLayout(this).apply {
+            setBackgroundColor(initialBgColor)
             layoutParams = ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT
@@ -180,7 +202,7 @@ class MainActivity : AppCompatActivity() {
 
         contentColumn = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.parseColor("#F8F9FB"))
+            setBackgroundColor(initialBgColor)
             layoutParams = FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
@@ -196,7 +218,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView = WebView(this).apply {
-            setBackgroundColor(Color.parseColor("#F8F9FB"))
+            setBackgroundColor(initialBgColor)
             layoutParams = FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
@@ -216,7 +238,7 @@ class MainActivity : AppCompatActivity() {
         mrecCardContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            setBackgroundColor(Color.WHITE)
+            setBackgroundColor(initialCardColor)
             setPadding(dp(4), dp(8), dp(4), dp(12))
             layoutParams = FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
@@ -229,7 +251,7 @@ class MainActivity : AppCompatActivity() {
 
         mrecLabelView = TextView(this).apply {
             text = "Sponsored"
-            setTextColor(Color.parseColor("#6B7280"))
+            setTextColor(initialLabelColor)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
             setTypeface(Typeface.DEFAULT_BOLD)
             gravity = Gravity.CENTER
@@ -256,7 +278,7 @@ class MainActivity : AppCompatActivity() {
         webViewArea.addView(mrecClipContainer)
 
         adBannerDivider = View(this).apply {
-            setBackgroundColor(Color.parseColor("#E5E7EB"))
+            setBackgroundColor(initialDividerColor)
             visibility = View.GONE
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -265,7 +287,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         adBannerContainer = FrameLayout(this).apply {
-            setBackgroundColor(Color.parseColor("#F8F9FB"))
+            setBackgroundColor(initialBgColor)
             visibility = View.GONE
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -349,14 +371,13 @@ class MainActivity : AppCompatActivity() {
                 return true
             }
 
-            override fun onPageCommitVisible(view: WebView, url: String?) {
-                super.onPageCommitVisible(view, url)
-                mainHandler.postDelayed({ dismissSplashOverlay(immediate = false) }, 120L)
-            }
-
             override fun onPageFinished(view: WebView, url: String?) {
                 super.onPageFinished(view, url)
-                mainHandler.postDelayed({ dismissSplashOverlay(immediate = false) }, 120L)
+                mainHandler.postDelayed({
+                    if (!splashDismissed) {
+                        dismissSplashOverlay(immediate = false)
+                    }
+                }, 420L)
             }
         }
 
@@ -448,20 +469,35 @@ class MainActivity : AppCompatActivity() {
             webView.restoreState(savedInstanceState)
             dismissSplashOverlay(immediate = true)
         } else {
-            mainHandler.postDelayed(splashTimeoutRunnable, 3200L)
+            mainHandler.postDelayed(splashTimeoutRunnable, 2400L)
             webView.loadUrl(ENTRY_URL)
         }
 
+        val onlineAtBoot = isNetworkAvailable()
+        val bannerSettleDelay = if (onlineAtBoot) HTML_BANNER_SETTLE_TIMEOUT_MS else 1_200L
         mainHandler.postDelayed({
             if (!isFinishing && !isDestroyed && !htmlBannerSettled) {
                 htmlBannerSettled = true
                 updateBannerContainerVisibility()
             }
-        }, HTML_BANNER_SETTLE_TIMEOUT_MS)
+        }, bannerSettleDelay)
 
+        registerNetworkObserver()
         maybeRequestNotificationPermission()
-        initFirebaseMessaging()
-        initUnityAds()
+        if (onlineAtBoot) {
+            initFirebaseMessaging()
+            initUnityAds()
+        } else {
+            coldSplashAdHandled = true
+            Log.i(TAG_UNITY, "Offline launch detected; deferring Unity Ads and FCM until network is available")
+        }
+        captureNotificationIntent(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        captureNotificationIntent(intent)
     }
 
     override fun onStart() {
@@ -494,6 +530,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        unregisterNetworkObserver()
         cancelRewardTimeout()
         cancelRewardRetry()
         try {
@@ -507,6 +544,13 @@ class MainActivity : AppCompatActivity() {
         unityBannerView = null
         unityMrecView = null
         mainHandler.removeCallbacksAndMessages(null)
+        try {
+            webView.stopLoading()
+            webViewArea.removeView(webView)
+            webView.removeAllViews()
+            webView.destroy()
+        } catch (_: Exception) {
+        }
         super.onDestroy()
     }
 
@@ -528,8 +572,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun createSplashOverlay(): FrameLayout {
+        val bgHex = if (isAdDarkTheme) "#0F1115" else "#F8F9FB"
+        val titleHex = if (isAdDarkTheme) "#F1F3F7" else "#111315"
+        val subHex = if (isAdDarkTheme) "#9CA3AF" else "#5F6368"
+        val spinnerHex = if (isAdDarkTheme) "#E5E7EB" else "#111315"
+
         val overlay = FrameLayout(this).apply {
-            setBackgroundColor(Color.parseColor("#F8F9FB"))
+            setBackgroundColor(Color.parseColor(bgHex))
             isClickable = true
             isFocusable = true
             layoutParams = FrameLayout.LayoutParams(
@@ -556,7 +605,7 @@ class MainActivity : AppCompatActivity() {
 
         val titleView = TextView(this).apply {
             text = "Asbily"
-            setTextColor(Color.parseColor("#111315"))
+            setTextColor(Color.parseColor(titleHex))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
             setTypeface(Typeface.DEFAULT_BOLD)
             letterSpacing = -0.02f
@@ -568,10 +617,11 @@ class MainActivity : AppCompatActivity() {
                 topMargin = dp(16)
             }
         }
+        splashTitleView = titleView
 
         val subtitleView = TextView(this).apply {
             text = "Expense Tracker"
-            setTextColor(Color.parseColor("#5F6368"))
+            setTextColor(Color.parseColor(subHex))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f)
             gravity = Gravity.CENTER
             layoutParams = LinearLayout.LayoutParams(
@@ -581,14 +631,16 @@ class MainActivity : AppCompatActivity() {
                 topMargin = dp(2)
             }
         }
+        splashSubtitleView = subtitleView
 
         val spinner = ProgressBar(this).apply {
             isIndeterminate = true
-            indeterminateTintList = ColorStateList.valueOf(Color.parseColor("#111315"))
+            indeterminateTintList = ColorStateList.valueOf(Color.parseColor(spinnerHex))
             layoutParams = LinearLayout.LayoutParams(dp(24), dp(24)).apply {
                 topMargin = dp(22)
             }
         }
+        splashSpinner = spinner
 
         container.addView(logoView)
         container.addView(titleView)
@@ -608,11 +660,106 @@ class MainActivity : AppCompatActivity() {
         }
         splashOverlay.animate()
             .alpha(0f)
-            .setDuration(220L)
+            .setDuration(160L)
             .withEndAction {
                 splashOverlay.visibility = View.GONE
             }
             .start()
+    }
+
+    private fun isNetworkAvailable(): Boolean {
+        return try {
+            val cm = connectivityManager ?: getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
+            connectivityManager = cm
+            val active = cm?.activeNetwork ?: return false
+            val caps = cm.getNetworkCapabilities(active) ?: return false
+            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        } catch (_: Exception) {
+            true
+        }
+    }
+
+    private fun registerNetworkObserver() {
+        if (networkCallbackRegistered) return
+        try {
+            val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return
+            connectivityManager = cm
+            val cb = object : ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: Network) {
+                    mainHandler.post {
+                        onNetworkRestored()
+                    }
+                }
+            }
+            cm.registerDefaultNetworkCallback(cb)
+            networkCallback = cb
+            networkCallbackRegistered = true
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun unregisterNetworkObserver() {
+        if (!networkCallbackRegistered) return
+        networkCallbackRegistered = false
+        try {
+            networkCallback?.let { connectivityManager?.unregisterNetworkCallback(it) }
+        } catch (_: Exception) {
+        }
+        networkCallback = null
+    }
+
+    private fun onNetworkRestored() {
+        if (isFinishing || isDestroyed) return
+        if (!fcmInitialized) {
+            initFirebaseMessaging()
+        }
+        webView.evaluateJavascript(
+            "if(typeof window.onAndroidNetworkRestored==='function'){window.onAndroidNetworkRestored();}",
+            null
+        )
+        bannerRetryCount = 0
+        mrecRetryCount = 0
+        unityInterstitialRetryCount = 0
+        rewardRetryCount = 0
+        if (!unityInitialized) {
+            initUnityAds()
+        } else {
+            applyAdFreeVisibility()
+        }
+    }
+
+    private fun captureNotificationIntent(targetIntent: Intent?) {
+        val src = targetIntent ?: return
+        val view = src.getStringExtra(AsbilyFirebaseMessagingService.EXTRA_NOTIF_VIEW)?.trim().orEmpty()
+        val action = src.getStringExtra(AsbilyFirebaseMessagingService.EXTRA_NOTIF_ACTION)?.trim().orEmpty()
+        if (view.isBlank() && action.isBlank()) return
+        src.removeExtra(AsbilyFirebaseMessagingService.EXTRA_NOTIF_VIEW)
+        src.removeExtra(AsbilyFirebaseMessagingService.EXTRA_NOTIF_ACTION)
+        pendingNotifView = view
+        pendingNotifAction = action
+        if (webBootSettled) {
+            dispatchPendingNotificationTarget()
+        }
+    }
+
+    private fun dispatchPendingNotificationTarget() {
+        if (!webBootSettled) return
+        val v = pendingNotifView
+        val a = pendingNotifAction
+        if (v.isBlank() && a.isBlank()) return
+        pendingNotifView = ""
+        pendingNotifAction = ""
+        val vJson = JSONObject.quote(v)
+        val aJson = JSONObject.quote(a)
+        runOnUiThread {
+            if (!isFinishing && !isDestroyed) {
+                webView.evaluateJavascript(
+                    "if(typeof window.openAsbilyNotifTarget==='function'){window.openAsbilyNotifTarget($vJson,$aJson);}",
+                    null
+                )
+            }
+        }
     }
 
     private fun applySystemBarColors() {
@@ -694,7 +841,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun initFirebaseMessaging() {
+        if (fcmInitialized) return
         try {
+            fcmInitialized = true
             FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
                 if (!token.isNullOrBlank()) {
                     getSharedPreferences(AsbilyFirebaseMessagingService.PREFS_NAME, Context.MODE_PRIVATE)
@@ -705,6 +854,7 @@ class MainActivity : AppCompatActivity() {
             }
             FirebaseMessaging.getInstance().subscribeToTopic("all")
         } catch (_: Exception) {
+            fcmInitialized = false
         }
     }
 
@@ -874,11 +1024,11 @@ class MainActivity : AppCompatActivity() {
                         isBannerLoaded = false
                         Log.w(TAG_UNITY, "Unity Banner failed ($unityBannerPlacement): code=${errorInfo?.errorCode}, msg=${errorInfo?.errorMessage}")
                         updateBannerContainerVisibility()
-                        if (bannerRetryCount < MAX_BANNER_RETRIES && !isFinishing && !isDestroyed && !isAdFreeActive()) {
+                        if (bannerRetryCount < MAX_BANNER_RETRIES && !isFinishing && !isDestroyed && !isAdFreeActive() && isNetworkAvailable()) {
                             bannerRetryCount += 1
                             val delayMs = 15_000L + (bannerRetryCount - 1) * 10_000L
                             mainHandler.postDelayed({
-                                if (!isFinishing && !isDestroyed && !isAdFreeActive() && unityInitialized) {
+                                if (!isFinishing && !isDestroyed && !isAdFreeActive() && unityInitialized && isNetworkAvailable()) {
                                     Log.i(TAG_UNITY, "Retrying Unity Banner load (attempt=$bannerRetryCount)")
                                     unityBannerView?.load()
                                 }
@@ -940,11 +1090,11 @@ class MainActivity : AppCompatActivity() {
                         mrecClipContainer.visibility = View.GONE
                         notifyMrecReadyToWeb(false)
                         Log.w(TAG_UNITY, "Unity MREC failed ($unityBannerPlacement): code=${errorInfo?.errorCode}, msg=${errorInfo?.errorMessage}")
-                        if (mrecRetryCount < MAX_MREC_RETRIES && !isFinishing && !isDestroyed && !isAdFreeActive()) {
+                        if (mrecRetryCount < MAX_MREC_RETRIES && !isFinishing && !isDestroyed && !isAdFreeActive() && isNetworkAvailable()) {
                             mrecRetryCount += 1
                             val delayMs = 20_000L + (mrecRetryCount - 1) * 10_000L
                             mainHandler.postDelayed({
-                                if (!isFinishing && !isDestroyed && !isAdFreeActive() && unityInitialized) {
+                                if (!isFinishing && !isDestroyed && !isAdFreeActive() && unityInitialized && isNetworkAvailable()) {
                                     Log.i(TAG_UNITY, "Retrying Unity MREC load (attempt=$mrecRetryCount)")
                                     unityMrecView?.load()
                                 }
@@ -1007,11 +1157,13 @@ class MainActivity : AppCompatActivity() {
                         isUnityInterstitialLoaded = false
                         coldSplashAdHandled = true
                         Log.w(TAG_UNITY, "Unity Interstitial failed ($placementId): error=$error, msg=$message")
-                        if (unityInterstitialRetryCount < MAX_INTERSTITIAL_RETRIES && !isFinishing && !isDestroyed && !isAdFreeActive()) {
+                        if (unityInterstitialRetryCount < MAX_INTERSTITIAL_RETRIES && !isFinishing && !isDestroyed && !isAdFreeActive() && isNetworkAvailable()) {
                             unityInterstitialRetryCount += 1
                             val delayMs = 20_000L * unityInterstitialRetryCount
                             mainHandler.postDelayed({
-                                preloadUnityInterstitialAd(showOnColdLoad = false)
+                                if (isNetworkAvailable()) {
+                                    preloadUnityInterstitialAd(showOnColdLoad = false)
+                                }
                             }, delayMs)
                         }
                     }
@@ -1159,14 +1311,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun scheduleRewardedRetryIfEligible() {
-        if (isFinishing || isDestroyed || isAdFreeActive() || !unityInitialized) return
+        if (isFinishing || isDestroyed || isAdFreeActive() || !unityInitialized || !isNetworkAvailable()) return
         if (rewardRetryCount >= MAX_REWARDED_RETRIES) return
         rewardRetryCount += 1
         val delayMs = if (rewardRetryCount == 1) 10_000L else 25_000L
         cancelRewardRetry()
         val runnable = Runnable {
             rewardRetryRunnable = null
-            if (!isFinishing && !isDestroyed && !isAdFreeActive() && unityInitialized) {
+            if (!isFinishing && !isDestroyed && !isAdFreeActive() && unityInitialized && isNetworkAvailable()) {
                 Log.i(TAG_REWARDED, "Retrying Unity Rewarded Video preload (attempt=$rewardRetryCount)")
                 preloadUnityRewardedAd()
             }
@@ -1251,6 +1403,11 @@ class MainActivity : AppCompatActivity() {
             TAG_REWARDED,
             "User requested Unity Rewarded Video (key=$rewardKey, unityReady=$unityInitialized, loaded=$isUnityRewardedLoaded, loading=$isUnityRewardedLoading, showing=$isFullScreenAdShowing, pinLocked=$isPinLockedFromWeb)"
         )
+        if (!isNetworkAvailable()) {
+            Log.w(TAG_REWARDED, "Cannot show Rewarded Video while offline")
+            notifyRewardedResultToWeb(false, rewardKey, "offline")
+            return
+        }
         if (!unityInitialized) {
             Log.w(TAG_REWARDED, "Cannot show Rewarded Video: Unity Ads SDK not initialized yet")
             initUnityAds()
@@ -1465,11 +1622,12 @@ class MainActivity : AppCompatActivity() {
 
     inner class AndroidBridge {
 
-        @Suppress("UNUSED_PARAMETER")
         @JavascriptInterface
         fun showNotification(title: String?, body: String?, view: String?, action: String?) {
             val safeTitle = title?.takeIf { it.isNotBlank() } ?: "Asbily Expense Tracker"
             val safeBody = body ?: ""
+            val safeView = view?.trim().orEmpty()
+            val safeAction = action?.trim().orEmpty()
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                 ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.POST_NOTIFICATIONS)
                 != PackageManager.PERMISSION_GRANTED
@@ -1477,11 +1635,14 @@ class MainActivity : AppCompatActivity() {
                 return
             }
 
+            val notifId = notifIdSeq.incrementAndGet().let { if (it > 0) it else 101 }
             val tapIntent = Intent(this@MainActivity, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                if (safeView.isNotBlank()) putExtra(AsbilyFirebaseMessagingService.EXTRA_NOTIF_VIEW, safeView)
+                if (safeAction.isNotBlank()) putExtra(AsbilyFirebaseMessagingService.EXTRA_NOTIF_ACTION, safeAction)
             }
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            val pendingIntent = PendingIntent.getActivity(this@MainActivity, 0, tapIntent, flags)
+            val pendingIntent = PendingIntent.getActivity(this@MainActivity, notifId, tapIntent, flags)
             val soundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
 
             val notification = NotificationCompat.Builder(this@MainActivity, NOTIF_CHANNEL_ID)
@@ -1496,7 +1657,6 @@ class MainActivity : AppCompatActivity() {
                 .setContentIntent(pendingIntent)
                 .build()
 
-            val notifId = (System.currentTimeMillis() and 0x7FFFFFFF).toInt()
             NotificationManagerCompat.from(this@MainActivity).notify(notifId, notification)
         }
 
@@ -1603,18 +1763,42 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun onWebAppReady() {
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                webBootSettled = true
+                dismissSplashOverlay(immediate = false)
+                dispatchPendingNotificationTarget()
+            }
+        }
+
+        @JavascriptInterface
         fun setAdTheme(isDark: Boolean) {
             runOnUiThread {
                 isAdDarkTheme = isDark
+                getSharedPreferences(PREFS_ADS, Context.MODE_PRIVATE)
+                    .edit()
+                    .putBoolean(KEY_AD_DARK, isDark)
+                    .apply()
                 val bgColor = Color.parseColor(if (isDark) "#0F1115" else "#F8F9FB")
                 val cardColor = Color.parseColor(if (isDark) "#161920" else "#FFFFFF")
                 val labelColor = Color.parseColor(if (isDark) "#9CA3AF" else "#6B7280")
                 val dividerColor = Color.parseColor(if (isDark) "#22262E" else "#E5E7EB")
+                rootContainer.setBackgroundColor(bgColor)
                 contentColumn.setBackgroundColor(bgColor)
+                webView.setBackgroundColor(bgColor)
                 adBannerContainer.setBackgroundColor(bgColor)
                 adBannerDivider.setBackgroundColor(dividerColor)
                 mrecCardContainer.setBackgroundColor(cardColor)
                 mrecLabelView.setTextColor(labelColor)
+                if (!splashDismissed) {
+                    splashOverlay.setBackgroundColor(bgColor)
+                    splashTitleView?.setTextColor(Color.parseColor(if (isDark) "#F1F3F7" else "#111315"))
+                    splashSubtitleView?.setTextColor(labelColor)
+                    splashSpinner?.indeterminateTintList = ColorStateList.valueOf(
+                        Color.parseColor(if (isDark) "#E5E7EB" else "#111315")
+                    )
+                }
             }
         }
 
@@ -1701,6 +1885,23 @@ class MainActivity : AppCompatActivity() {
                 mrecCardContainer.translationY = (slotTopPx - topPx).toFloat()
                 if (mrecClipContainer.visibility != View.VISIBLE) {
                     mrecClipContainer.visibility = View.VISIBLE
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun openExternalUrl(url: String?) {
+            val raw = url?.trim() ?: return
+            val parsed = try {
+                Uri.parse(raw)
+            } catch (_: Exception) {
+                null
+            } ?: return
+            val scheme = parsed.scheme?.lowercase() ?: ""
+            if (scheme != "http" && scheme != "https" && scheme != "mailto") return
+            runOnUiThread {
+                if (!isFinishing && !isDestroyed) {
+                    openExternalUri(parsed)
                 }
             }
         }

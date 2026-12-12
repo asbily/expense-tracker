@@ -1,0 +1,13 @@
+{
+  "packageName": "com.asbily.expensetracker",
+  "version": "1.0.0",
+  "publishedAt": "2026-12-11",
+  "storeUrl": "https://appstore.asbily.com/apps/com.asbily.expensetracker",
+  "downloadUrl": "https://appstore.asbily.com/apps/com.asbily.expensetracker",
+  "pageUrl": "https://apps.asbily.com/expense",
+  "notes": [
+    "Offline-first ledger startup and instant dark-theme boot",
+    "Interactive wallet and analytics category drill-downs",
+    "Full Privacy Mode masking, budget caps, and local JSON/CSV/PDF backup export"
+  ]
+}

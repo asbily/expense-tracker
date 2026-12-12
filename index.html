@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-T9972RSGEB"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-T9972RSGEB');
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" id="metaThemeColor" content="#f8f9fb">
 <title>Asbily Expense Tracker</title>
+<meta name="description" content="Offline-first personal financial ledger, multi-wallet expense tracker, budgets, loans, and savings goals by Asbily.">
+<link rel="canonical" href="https://apps.asbily.com/expense">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Asbily Expense Tracker">
+<meta property="og:description" content="Track daily expenses, manage wallets, loans, and savings goals privately with Asbily Expense Tracker.">
+<meta property="og:url" content="https://apps.asbily.com/expense">
+<meta property="og:image" content="https://apps.asbily.com/expense/asbily-logo.jpg">
 <link rel="icon" type="image/jpeg" sizes="2160x2160" href="./asbily-logo.jpg">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+</script>
 
 <style>
 /* ==========================================================================
@@ -412,15 +410,31 @@ body.dark .top-remove-ad-btn {
 }
 
 @media (max-width: 380px) {
+  .top-bar-inner {
+    padding: 0 8px 0 12px;
+    gap: 6px;
+  }
+  #topBrandLogo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .app-bar-actions {
+    gap: 2px;
+  }
   .top-remove-ad-btn {
-    height: 26px;
+    height: 28px;
     padding: 0 8px 0 6px;
     font-size: 10.5px;
     gap: 4px;
   }
   .top-bar-inner .app-bar-actions .md-icon-btn {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
+  }
+  .notif-badge {
+    top: 7px;
+    right: 7px;
   }
 }
 
@@ -702,6 +716,7 @@ body.dark .top-remove-ad-btn {
 main {
   flex: 1;
   padding: 16px 16px 24px;
+  overflow-x: clip;
 }
 
 .view-section {
@@ -820,14 +835,13 @@ main {
 }
 
 .alert-banner.danger {
-  background: var(--md-surface-container-low);
+  background: color-mix(in srgb, var(--md-expense-container) 45%, var(--md-surface-container-low));
   color: var(--md-on-surface);
-  border-color: var(--md-outline-variant);
-  border-left: 3px solid var(--md-primary);
+  border: 1px solid color-mix(in srgb, var(--md-expense) 26%, var(--md-outline-variant));
 }
 
 .exec-status-strip {
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 11px 14px;
   margin-top: 10px;
   margin-bottom: 12px;
@@ -838,9 +852,14 @@ main {
   font-weight: 600;
   background: var(--md-surface-container-low);
   color: var(--md-on-surface);
-  border: 1px solid var(--md-outline-variant);
-  border-left: 3px solid var(--md-primary);
+  border: 1px solid color-mix(in srgb, var(--md-primary) 24%, var(--md-outline-variant));
+  box-shadow: var(--elev-1);
   cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.15s ease;
+}
+
+.exec-status-strip:active {
+  transform: scale(0.99);
 }
 
 .exec-status-strip svg {
@@ -1437,29 +1456,62 @@ main {
 }
 
 .wallet-pill-card {
-  min-width: 138px;
+  min-width: 142px;
   background: var(--md-surface-container-lowest);
   border: 1px solid var(--md-outline-variant);
-  border-radius: 13px;
+  border-radius: 14px;
   padding: 12px 14px;
   flex-shrink: 0;
   box-shadow: var(--elev-1);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.wallet-pill-card:active {
+  transform: scale(0.975);
+}
+
+.wallet-pill-card:hover {
+  border-color: color-mix(in srgb, var(--md-primary) 42%, var(--md-outline-variant));
 }
 
 .wallet-pill-top {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 8px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.15px;
   color: var(--md-on-surface-variant);
 }
 
+.wallet-pill-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.wallet-pill-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .wallet-pill-top svg {
   width: 14px;
   height: 14px;
   color: var(--md-primary);
+  flex-shrink: 0;
+}
+
+.wallet-pill-chev {
+  width: 12px !important;
+  height: 12px !important;
+  color: var(--md-outline) !important;
+  opacity: 0.75;
 }
 
 .wallet-pill-bal {
@@ -2533,17 +2585,34 @@ body.has-html-banner .android-fab {
 .dist-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 12px 0;
+  gap: 8px;
+  margin: 4px -6px;
+  padding: 7px 6px;
+  border-radius: 10px;
+}
+
+.dist-row.clickable {
+  width: calc(100% + 12px);
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.dist-row.clickable:hover,
+.dist-row.clickable:active {
+  background: var(--md-surface-container-low);
 }
 
 .dist-name {
-  width: 96px;
+  width: 92px;
   font-size: 12px;
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .dist-track {
@@ -2552,6 +2621,7 @@ body.has-html-banner .android-fab {
   border-radius: 99px;
   background: var(--md-surface-container-high);
   overflow: hidden;
+  min-width: 48px;
 }
 
 .dist-fill {
@@ -2560,11 +2630,21 @@ body.has-html-banner .android-fab {
   background: var(--md-primary);
 }
 
+.dist-pct {
+  width: 38px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--md-on-surface-variant);
+  flex-shrink: 0;
+}
+
 .dist-val {
-  width: 94px;
+  width: 86px;
   text-align: right;
   font-size: 11.5px;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -3136,6 +3216,9 @@ body.dark .snackbar-action {
 </head>
 
 <body data-accent="obsidian">
+<script>
+(function(){try{var s=JSON.parse(localStorage.getItem("asbily_m3_settings_v4")||"{}");if(s.dark){document.body.classList.add("dark");var m=document.getElementById("metaThemeColor");if(m)m.setAttribute("content","#0f1115");}if(["obsidian","emerald","cobalt","teal"].indexOf(s.accent)!==-1){document.body.setAttribute("data-accent",s.accent);}}catch(e){}})();
+</script>
 
 <!-- ========================================================================
      4-DIGIT PIN SECURITY LOCK SCREEN
@@ -3188,7 +3271,7 @@ body.dark .snackbar-action {
   <header class="top-app-bar">
     <div class="top-bar-inner">
       <div class="app-bar-left">
-        <button class="md-icon-btn compact ripple-host" id="topBackBtn" style="display:none" onclick="handleBackStep()" aria-label="Back">
+        <button type="button" class="md-icon-btn compact ripple-host" id="topBackBtn" style="display:none" onclick="handleBackStep()" aria-label="Back">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
           </svg>
@@ -3210,7 +3293,7 @@ body.dark .snackbar-action {
         </button>
 
         <!-- Notification Bell Button -->
-        <button class="md-icon-btn ripple-host" onclick="openNotificationsSheet()" aria-label="Notifications" title="Notifications">
+        <button type="button" class="md-icon-btn ripple-host" id="topNotifBtn" onclick="openNotificationsSheet()" aria-label="Notifications" title="Notifications">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
           </svg>
@@ -3218,14 +3301,14 @@ body.dark .snackbar-action {
         </button>
 
         <!-- Quick Lock Button (Shown when PIN is active) -->
-        <button class="md-icon-btn ripple-host" id="topQuickLockBtn" style="display:none" onclick="lockAppNow()" aria-label="Lock App Now" title="Lock App">
+        <button type="button" class="md-icon-btn ripple-host" id="topQuickLockBtn" style="display:none" onclick="lockAppNow()" aria-label="Lock App Now" title="Lock App">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
           </svg>
         </button>
 
         <!-- Search Button -->
-        <button class="md-icon-btn ripple-host" onclick="openSearchActivity()" aria-label="Search Ledger">
+        <button type="button" class="md-icon-btn ripple-host" onclick="openSearchActivity()" aria-label="Search Ledger">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
@@ -3583,6 +3666,7 @@ body.dark .snackbar-action {
           <div style="display:flex;gap:8px">
             <input class="m3-input num" id="budgetOverallInput" type="number" min="0" step="0.01" placeholder="Enter monthly cap">
             <button type="button" class="m3-btn-filled ripple-host" onclick="saveOverallBudget()">Save</button>
+            <button type="button" id="budgetClearBtn" class="m3-btn-outlined ripple-host" style="display:none;padding:0 14px" onclick="clearOverallBudget()">Clear</button>
           </div>
         </div>
 
@@ -4220,7 +4304,7 @@ body.dark .snackbar-action {
           </div>
           <div class="tx-center">
             <div class="tx-name">Official Website</div>
-            <div class="tx-sub">Product overview &amp; release portal</div>
+            <div class="tx-sub">apps.asbily.com/expense</div>
           </div>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;color:var(--md-outline)"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
@@ -4456,20 +4540,9 @@ body.dark .snackbar-action {
     </button>
   </nav>
 
-  <!-- ADSTERRA 320x50 BOTTOM BANNER -->
+  <!-- ADSTERRA 320x50 BOTTOM BANNER (ASYNC NON-BLOCKING SANDBOX) -->
   <div id="adsterraBannerBar" class="adsterra-banner-bar" aria-label="Advertisement">
-    <div class="adsterra-banner-inner" id="adsterraBannerInner">
-      <script>
-        atOptions = {
-          'key' : 'c826969c9327ec6a02cd195155bb56fd',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
-      </script>
-      <script src="https://www.highrevenueformat.com/c826969c9327ec6a02cd195155bb56fd/invoke.js"></script>
-    </div>
+    <div class="adsterra-banner-inner" id="adsterraBannerInner"></div>
   </div>
 </div>
 
@@ -4810,7 +4883,7 @@ body.dark .snackbar-action {
     <div id="aboutDocContent" style="margin-bottom:16px"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <button type="button" class="m3-btn-outlined ripple-host" id="aboutDocCopyBtn">Copy URL</button>
-      <a class="m3-btn-filled ripple-host" id="aboutDocOpenLink" href="https://platforms.asbily.com/expense-tracker/" target="_blank" rel="noopener noreferrer">Open Page</a>
+      <a class="m3-btn-filled ripple-host" id="aboutDocOpenLink" href="https://apps.asbily.com/expense" target="_blank" rel="noopener noreferrer">Open Page</a>
     </div>
   </div>
 </div>
@@ -5170,9 +5243,9 @@ const KEYS = {
 
 const APP_VERSION = "1.0.0";
 const APP_PACKAGE = "com.asbily.expensetracker";
-const ASBILY_APP_PAGE = "https://platforms.asbily.com/expense-tracker/";
+const ASBILY_APP_PAGE = "https://apps.asbily.com/expense";
 const ASBILY_APP_STORE_URL = "https://appstore.asbily.com/apps/com.asbily.expensetracker";
-const ASBILY_UPDATES_JSON_URL = "https://platforms.asbily.com/expense-tracker/updates.json";
+const ASBILY_UPDATES_JSON_URL = "https://apps.asbily.com/expense/updates.json";
 const RTDB_UPDATE_URL = "https://asbily-default-rtdb.firebaseio.com/app_update.json";
 const FIRESTORE_UPDATE_URL = "https://firestore.googleapis.com/v1/projects/asbily/databases/(default)/documents/app_update";
 
@@ -5257,6 +5330,7 @@ let homeShowAllTime = false;
 let activityTypeFilter = "all";
 let activityPeriodFilter = "all";
 let activityWalletFilter = "all";
+let activityCategoryFilter = "";
 let activityCustomFrom = "";
 let activityCustomTo = "";
 let lastFilteredActivityList = [];
@@ -5297,6 +5371,9 @@ let lastBackPressTime = 0;
 let lastSwipeOrHoldAt = 0;
 let notifFilterTab = "all";
 let remoteFirebaseUpdate = null;
+let autoPromptedUpdateVer = "";
+let pendingAutoUpdateVersion = "";
+let pendingNotifTarget = null;
 let appUpdateState = (() => {
   try { localStorage.removeItem("asbily_m3_update_cache_v1"); } catch {}
   try {
@@ -5304,14 +5381,21 @@ let appUpdateState = (() => {
     if (cached && typeof cached === "object") {
       const rawSource = typeof cached.source === "string" ? cached.source : "";
       const rawUrl = typeof cached.downloadUrl === "string" ? cached.downloadUrl : "";
+      const rawStoreUrl = typeof cached.storeUrl === "string" ? cached.storeUrl : "";
       if (/github/i.test(rawSource) || /github/i.test(rawUrl)) {
         try { localStorage.removeItem(KEYS.UPDATE_CACHE); } catch {}
       } else {
+        const cachedVer = typeof cached.latestVersion === "string" ? cached.latestVersion : "";
+        let cachedStatus = typeof cached.status === "string" ? cached.status : "idle";
+        if (cachedStatus === "available" && (!cachedVer || compareSemver(cachedVer, APP_VERSION) <= 0)) {
+          cachedStatus = "latest";
+        }
         return {
           checking: false,
-          status: typeof cached.status === "string" ? cached.status : "idle",
-          latestVersion: typeof cached.latestVersion === "string" ? cached.latestVersion : "",
+          status: cachedStatus,
+          latestVersion: cachedVer,
           notes: typeof cached.notes === "string" ? cached.notes : "",
+          storeUrl: rawStoreUrl || ASBILY_APP_STORE_URL,
           downloadUrl: rawUrl,
           publishedAt: typeof cached.publishedAt === "string" ? cached.publishedAt : "",
           source: rawSource,
@@ -5326,6 +5410,7 @@ let appUpdateState = (() => {
     status: "idle",
     latestVersion: "",
     notes: "",
+    storeUrl: ASBILY_APP_STORE_URL,
     downloadUrl: "",
     publishedAt: "",
     source: "",
@@ -5348,6 +5433,11 @@ function haptic(pattern = 8) {
 /* ==========================================================================
    STORAGE HELPERS
    ========================================================================== */
+function cloneData(val) {
+  if (typeof structuredClone === "function") return structuredClone(val);
+  return JSON.parse(JSON.stringify(val));
+}
+
 function readJSON(key, fallback) {
   try {
     const val = JSON.parse(localStorage.getItem(key) || "null");
@@ -5359,7 +5449,7 @@ function readJSON(key, fallback) {
 
 function readWallets() {
   const list = readJSON(KEYS.WAL, null);
-  if (!list || !list.length) return structuredClone(DEFAULT_WALLETS);
+  if (!list || !list.length) return cloneData(DEFAULT_WALLETS);
   let migrated = false;
   const normalized = list.map(w => {
     if (w && w.id === "wal_mfs" && w.name === "bKash / Nagad") {
@@ -5378,14 +5468,14 @@ function readCategories() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEYS.CAT) || "null");
     if (!raw || !Array.isArray(raw.income) || !Array.isArray(raw.expense)) {
-      return structuredClone(DEFAULT_CATS);
+      return cloneData(DEFAULT_CATS);
     }
     return {
-      income: raw.income.length ? raw.income : structuredClone(DEFAULT_CATS.income),
-      expense: raw.expense.length ? raw.expense : structuredClone(DEFAULT_CATS.expense)
+      income: raw.income.length ? raw.income : cloneData(DEFAULT_CATS.income),
+      expense: raw.expense.length ? raw.expense : cloneData(DEFAULT_CATS.expense)
     };
   } catch {
-    return structuredClone(DEFAULT_CATS);
+    return cloneData(DEFAULT_CATS);
   }
 }
 
@@ -5432,26 +5522,44 @@ function isStorageAvailable() {
 
 const _persistedJsonCache = Object.create(null);
 
-function persistAll() {
+function seedPersistedJsonCache() {
+  try {
+    if (typeof localStorage === "undefined") return;
+    [KEYS.TX, KEYS.TRASH, KEYS.CAT, KEYS.REC, KEYS.WAL, KEYS.LOANS, KEYS.GOALS, KEYS.SET].forEach(k => {
+      const existing = localStorage.getItem(k);
+      if (typeof existing === "string") _persistedJsonCache[k] = existing;
+    });
+  } catch {}
+}
+
+function getPersistDataForKey(key) {
+  switch (key) {
+    case KEYS.TX: return transactions;
+    case KEYS.TRASH: return deletedTransactions;
+    case KEYS.CAT: return categories;
+    case KEYS.REC: return recurringItems;
+    case KEYS.WAL: return wallets;
+    case KEYS.LOANS: return loans;
+    case KEYS.GOALS: return goals;
+    case KEYS.SET: return settings;
+    default: return null;
+  }
+}
+
+function persistAll(...onlyKeys) {
   try {
     if (typeof localStorage === "undefined") {
       showSnackbar("Storage unavailable.");
       return false;
     }
+    const allKeys = [KEYS.TX, KEYS.TRASH, KEYS.CAT, KEYS.REC, KEYS.WAL, KEYS.LOANS, KEYS.GOALS, KEYS.SET];
     const storeEmpty = localStorage.length === 0;
-    const entries = [
-      [KEYS.TX, transactions],
-      [KEYS.TRASH, deletedTransactions],
-      [KEYS.CAT, categories],
-      [KEYS.REC, recurringItems],
-      [KEYS.WAL, wallets],
-      [KEYS.LOANS, loans],
-      [KEYS.GOALS, goals],
-      [KEYS.SET, settings]
-    ];
-    for (let i = 0; i < entries.length; i++) {
-      const k = entries[i][0];
-      const serialized = JSON.stringify(entries[i][1]);
+    const targets = (!storeEmpty && onlyKeys.length) ? onlyKeys : allKeys;
+    for (let i = 0; i < targets.length; i++) {
+      const k = targets[i];
+      const data = getPersistDataForKey(k);
+      if (data === null) continue;
+      const serialized = JSON.stringify(data);
       if (storeEmpty || _persistedJsonCache[k] !== serialized) {
         localStorage.setItem(k, serialized);
         _persistedJsonCache[k] = serialized;
@@ -5520,7 +5628,7 @@ document.addEventListener("touchend", e => {
   }
   draggingSheet = null;
   draggingScrimId = null;
-});
+}, { passive: true });
 
 let pendingSheetPop = null;
 let suppressPopCount = 0;
@@ -5637,7 +5745,7 @@ function privSignedMoney(val) {
 function setPrivacyMode(hidden) {
   haptic(8);
   settings.hideBalances = Boolean(hidden);
-  persistAll();
+  persistAll(KEYS.SET);
   renderSettingsUI();
   renderAll();
   showSnackbar(settings.hideBalances ? "Privacy mode enabled — balances hidden" : "Balances visible");
@@ -6055,13 +6163,23 @@ function handleNotifAction(idx) {
   } else if (item.safeView && VIEW_TITLES[item.safeView]) {
     closeSheet("notifDetailSheetScrim");
     closeSheet("notifSheetScrim");
-    switchView(item.safeView);
+    switchView(item.safeView, { ensureMoreParent: SUB_VIEWS.includes(item.safeView) });
   }
+}
+
+function resolveNotifHref(rawHref) {
+  if (!rawHref) return "";
+  if (rawHref.startsWith("/")) {
+    return (location.hostname === "appassets.androidplatform.net" || location.protocol === "file:")
+      ? `https://apps.asbily.com${rawHref}`
+      : rawHref;
+  }
+  return rawHref;
 }
 
 function getFinancialAlertState(preAgg = null) {
   const { ym: curMonth, label: curLabel } = getOffsetMonthInfo(0);
-  const agg = preAgg || buildTxAggregates(curMonth);
+  const agg = preAgg || ((_frameAgg && _frameAggMonth === curMonth) ? _frameAgg : buildTxAggregates(curMonth));
 
   const monthNet = agg.monthIn - agg.monthOut;
   const allNet = agg.allIn - agg.allOut;
@@ -6104,7 +6222,8 @@ function getActiveNotifications() {
   const list = [];
   const today = todayStr();
   const curMonth = today.slice(0, 7);
-  const fin = getFinancialAlertState();
+  const agg = (_frameAgg && _frameAggMonth === curMonth) ? _frameAgg : buildTxAggregates(curMonth);
+  const fin = getFinancialAlertState(agg);
 
   // 1. Live Firebase Notifications (Asbily Official Messages via RTDB & Firestore)
   getVisibleFirebaseNotifications().forEach(fn => {
@@ -6237,12 +6356,10 @@ function getActiveNotifications() {
     }
   }
 
-  // 5. Check Category Cap Overages
+  // 5. Check Category Cap Overages (O(1) lookup from precomputed monthly map)
   for (const [catName, cap] of Object.entries(settings.categoryBudgets || {})) {
     if (cap > 0) {
-      const catSpent = transactions
-        .filter(t => t.type === "expense" && t.category === catName && t.date.startsWith(curMonth))
-        .reduce((s, t) => s + Number(t.amount), 0);
+      const catSpent = (agg.curMonthCatExpense && agg.curMonthCatExpense[catName]) || 0;
       if (catSpent > cap) {
         list.push({
           id: `local:catcap:${fin.curMonth}:${catName}:${Math.round(catSpent)}`,
@@ -6498,7 +6615,7 @@ async function setMobileNotifs(enabled) {
 
   if (perm === "unsupported") {
     settings.mobileNotifs = false;
-    persistAll();
+    persistAll(KEYS.SET);
     renderSettingsUI();
     renderNotifPermissionBanner();
     showSnackbar("This browser does not support mobile device notifications");
@@ -6507,7 +6624,7 @@ async function setMobileNotifs(enabled) {
 
   if (!enabled) {
     settings.mobileNotifs = false;
-    persistAll();
+    persistAll(KEYS.SET);
     renderSettingsUI();
     renderNotifPermissionBanner();
     showSnackbar("Mobile device notifications paused");
@@ -6516,7 +6633,7 @@ async function setMobileNotifs(enabled) {
 
   if (perm === "granted") {
     settings.mobileNotifs = true;
-    persistAll();
+    persistAll(KEYS.SET);
     renderSettingsUI();
     renderNotifPermissionBanner();
     notifyMobileForFinancialState({ includeRecurring: true });
@@ -6526,7 +6643,7 @@ async function setMobileNotifs(enabled) {
 
   if (perm === "denied") {
     settings.mobileNotifs = false;
-    persistAll();
+    persistAll(KEYS.SET);
     renderSettingsUI();
     renderNotifPermissionBanner();
     showSnackbar("Notifications blocked — allow permission in browser site settings");
@@ -6537,7 +6654,7 @@ async function setMobileNotifs(enabled) {
     const result = await Notification.requestPermission();
     if (result === "granted") {
       settings.mobileNotifs = true;
-      persistAll();
+      persistAll(KEYS.SET);
       renderSettingsUI();
       renderNotifPermissionBanner();
       await sendMobileSystemNotification(
@@ -6549,14 +6666,14 @@ async function setMobileNotifs(enabled) {
       showSnackbar("Mobile notifications enabled on this device");
     } else {
       settings.mobileNotifs = false;
-      persistAll();
+      persistAll(KEYS.SET);
       renderSettingsUI();
       renderNotifPermissionBanner();
       showSnackbar("Notification permission was not granted");
     }
   } catch {
     settings.mobileNotifs = false;
-    persistAll();
+    persistAll(KEYS.SET);
     renderSettingsUI();
     renderNotifPermissionBanner();
     showSnackbar("Unable to request notification permission");
@@ -6729,7 +6846,8 @@ function openNotificationDetail(idx) {
   if (actionsEl) {
     let btns = "";
     if (item.actionLabel && item.safeHref) {
-      btns += `<a class="m3-btn-filled ripple-host" style="flex:1;min-width:130px;text-decoration:none" href="${esc(item.safeHref)}">${esc(item.actionLabel)} →</a>`;
+      const targetHref = resolveNotifHref(item.safeHref);
+      btns += `<a class="m3-btn-filled ripple-host" style="flex:1;min-width:130px;text-decoration:none" href="${esc(targetHref)}" target="_blank" rel="noopener noreferrer" onclick="return openExternalStoreUrl(event, this.href)">${esc(item.actionLabel)} →</a>`;
     } else if (item.actionLabel) {
       btns += `<button type="button" class="m3-btn-filled ripple-host" style="flex:1;min-width:130px" onclick="handleNotifAction(${idx})">${esc(item.actionLabel)} →</button>`;
     }
@@ -6749,7 +6867,8 @@ function renderNotifItemCard(n) {
 
   let actionHtml = "";
   if (n.actionLabel && n.safeHref) {
-    actionHtml += `<a class="text-action-btn" style="padding:0;min-height:30px;margin-top:4px;text-decoration:none" href="${esc(n.safeHref)}" onclick="event.stopPropagation();markNotifAsRead(${jsAttr(n.id)})">${esc(n.actionLabel)} →</a>`;
+    const targetHref = resolveNotifHref(n.safeHref);
+    actionHtml += `<a class="text-action-btn" style="padding:0;min-height:30px;margin-top:4px;text-decoration:none" href="${esc(targetHref)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();markNotifAsRead(${jsAttr(n.id)});return openExternalStoreUrl(event, this.href)">${esc(n.actionLabel)} →</a>`;
   } else if (n.actionLabel) {
     actionHtml += `<button type="button" class="text-action-btn" style="padding:0;min-height:30px;margin-top:4px" onclick="event.stopPropagation();handleNotifAction(${n._idx})">${esc(n.actionLabel)} →</button>`;
   }
@@ -7136,11 +7255,8 @@ window.addEventListener("popstate", (e) => {
   const pinScreen = document.getElementById("pinLockScreen");
   if (pinScreen && pinScreen.classList.contains("active")) {
     if (pinMode === "setup" || pinMode === "confirm") {
-      pinScreen.classList.remove("active");
-      pinBuffer = "";
-      pinTempFirst = "";
-      renderSettingsUI();
-      history.pushState({ depth: 2, kind: "view", view: currentView, stack: viewStack.slice() }, "", location.href);
+      cancelPinSetup();
+      history.pushState({ depth: Math.max(1, viewStack.length), kind: currentView === "home" ? "home-root" : "view", view: currentView, stack: viewStack.slice() }, "", location.href);
       return;
     }
     const now = Date.now();
@@ -7233,8 +7349,66 @@ function toggleHeroCardFlip() {
 
 function openHeroFlowFilter(type) {
   haptic(8);
+  activityCategoryFilter = "";
+  activityWalletFilter = "all";
   switchView("activity");
   setActivityTypeFilter(type);
+}
+
+function openWalletActivityFilter(walletId) {
+  haptic(8);
+  activityTypeFilter = "all";
+  activityPeriodFilter = "all";
+  activityCategoryFilter = "";
+  activityWalletFilter = walletId || "all";
+  activityRenderLimit = ACTIVITY_PAGE_SIZE;
+  document.querySelectorAll("#activityFilterChips [data-type]").forEach(btn => {
+    btn.classList.toggle("selected", btn.dataset.type === "all");
+  });
+  document.querySelectorAll("#activityFilterChips [data-period]").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+  switchView("activity");
+}
+
+function openCategoryActivityFilter(catName) {
+  haptic(8);
+  activityTypeFilter = "expense";
+  activityPeriodFilter = "all";
+  activityWalletFilter = "all";
+  activityCategoryFilter = String(catName || "");
+  activityRenderLimit = ACTIVITY_PAGE_SIZE;
+  document.querySelectorAll("#activityFilterChips [data-type]").forEach(btn => {
+    btn.classList.toggle("selected", btn.dataset.type === "expense");
+  });
+  document.querySelectorAll("#activityFilterChips [data-period]").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+  switchView("activity");
+}
+
+function clearActivityFilters() {
+  haptic(6);
+  activityTypeFilter = "all";
+  activityPeriodFilter = "all";
+  activityWalletFilter = "all";
+  activityCategoryFilter = "";
+  activityCustomFrom = "";
+  activityCustomTo = "";
+  activityRenderLimit = ACTIVITY_PAGE_SIZE;
+  const searchInput = document.getElementById("ledgerSearchInput");
+  if (searchInput) searchInput.value = "";
+  const fromEl = document.getElementById("activityFromDate");
+  if (fromEl) fromEl.value = "";
+  const toEl = document.getElementById("activityToDate");
+  if (toEl) toEl.value = "";
+  document.querySelectorAll("#activityFilterChips [data-type]").forEach(btn => {
+    btn.classList.toggle("selected", btn.dataset.type === "all");
+  });
+  document.querySelectorAll("#activityFilterChips [data-period]").forEach(btn => {
+    btn.classList.remove("selected");
+  });
+  renderActivity();
 }
 
 function renderHome() {
@@ -7276,13 +7450,15 @@ function renderHome() {
     }
 
     // O(N) Top-5 most recent buffer without copying or sorting the whole array
+    const tCreated = Number(t.createdAt) || 0;
     const tId = String(t.id || "");
     let pos = recent.length;
     while (pos > 0) {
       const cur = recent[pos - 1];
       const curD = String(cur.date || "");
+      const curCreated = Number(cur.createdAt) || 0;
       const curId = String(cur.id || "");
-      if (dStr > curD || (dStr === curD && tId > curId)) {
+      if (dStr > curD || (dStr === curD && (tCreated > curCreated || (tCreated === curCreated && tId > curId)))) {
         pos -= 1;
       } else {
         break;
@@ -7397,18 +7573,21 @@ function renderHome() {
   document.getElementById("heroBackSavings").textContent = `${sRateBack.toFixed(1)}%`;
   document.getElementById("heroBackPrimaryWallet").textContent = `${primaryW} (${privSignedMoney(primaryWBal)})`;
 
-  // Render Wallets Strip
+  // Render Wallets Strip (interactive filter shortcut to wallet ledger)
   document.getElementById("homeWalletStrip").innerHTML = wallets.map((w) => {
     const ws = agg.walletStats[w.id];
     const bal = ws ? ((ws.inc + (ws.trIn || 0)) - (ws.exp + (ws.trOut || 0))) : 0;
     return `
-      <div class="wallet-pill-card">
+      <button type="button" class="wallet-pill-card ripple-host" onclick="openWalletActivityFilter(${jsAttr(w.id)})" aria-label="View ${esc(w.name)} transactions">
         <div class="wallet-pill-top">
-          ${iconSvg(w.icon)}
-          <span>${esc(w.name)}</span>
+          <div class="wallet-pill-title">
+            ${iconSvg(w.icon)}
+            <span>${esc(w.name)}</span>
+          </div>
+          <svg class="wallet-pill-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
         <div class="wallet-pill-bal num">${privSignedMoney(bal)}</div>
-      </div>
+      </button>
     `;
   }).join("");
 
@@ -7724,7 +7903,7 @@ function renderTitleSuggestions() {
   container.innerHTML = txTitleSuggestList.map((it, idx) => `
     <button type="button" class="suggest-pill" onclick="applyTitleSuggestion(${idx})">
       <span>${esc(it.title)}</span>
-      <span class="num" style="opacity:0.72">${money(it.amount)}</span>
+      <span class="num" style="opacity:0.72">${privMoney(it.amount)}</span>
     </button>
   `).join("");
 }
@@ -7772,7 +7951,7 @@ function isAdFreePassActive() {
     clearingExpiredAdFree = true;
     try {
       settings.adFreeUntil = 0;
-      persistAll();
+      persistAll(KEYS.SET);
       syncAndroidAdPreferences();
     } finally {
       clearingExpiredAdFree = false;
@@ -7813,6 +7992,24 @@ function notifyHtmlBannerToAndroid(active) {
 function hasAdsterraBannerRendered() {
   const inner = document.getElementById("adsterraBannerInner");
   if (!inner) return false;
+  const frame = document.getElementById("adsterraSandboxFrame");
+  if (frame) {
+    try {
+      const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+      if (doc && doc.body) {
+        if (doc.body.scrollHeight >= 20) return true;
+        const nodes = doc.body.querySelectorAll("iframe, img, a, ins, div, canvas, video, svg");
+        for (let i = 0; i < nodes.length; i += 1) {
+          const r = nodes[i].getBoundingClientRect();
+          if (r && r.width >= 100 && r.height >= 20) return true;
+        }
+        return false;
+      }
+    } catch {
+      const fRect = frame.getBoundingClientRect();
+      return Boolean(fRect && fRect.width >= 100 && fRect.height >= 20);
+    }
+  }
   const els = inner.querySelectorAll("iframe, img, a, ins, div, canvas, video, svg");
   for (let i = 0; i < els.length; i += 1) {
     const rect = els[i].getBoundingClientRect();
@@ -7827,17 +8024,20 @@ function reloadHtmlAdsterraBannerIfEmpty() {
   const inner = document.getElementById("adsterraBannerInner");
   if (!inner || inner.children.length > 0) return;
   if (typeof navigator !== "undefined" && navigator.onLine === false) return;
-  window.atOptions = {
-    key: "c826969c9327ec6a02cd195155bb56fd",
-    format: "iframe",
-    height: 50,
-    width: 320,
-    params: {}
+  const frame = document.createElement("iframe");
+  frame.id = "adsterraSandboxFrame";
+  frame.title = "Advertisement";
+  frame.width = "320";
+  frame.height = "50";
+  frame.scrolling = "no";
+  frame.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+  frame.style.cssText = "border:0;width:320px;height:50px;overflow:hidden;display:block;background:transparent";
+  frame.srcdoc = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden;width:320px;height:50px;display:flex;align-items:center;justify-content:center}</style></head><body><script>var atOptions={"key":"c826969c9327ec6a02cd195155bb56fd","format":"iframe","height":50,"width":320,"params":{}};<\/script><script src="https://www.highrevenueformat.com/c826969c9327ec6a02cd195155bb56fd/invoke.js"><\/script></body></html>';
+  frame.onload = () => {
+    setTimeout(() => syncHtmlAdsterraBanner(false), 350);
+    setTimeout(() => syncHtmlAdsterraBanner(true), 2200);
   };
-  const s = document.createElement("script");
-  s.src = "https://www.highrevenueformat.com/c826969c9327ec6a02cd195155bb56fd/invoke.js";
-  s.async = true;
-  inner.appendChild(s);
+  inner.appendChild(frame);
   setTimeout(() => syncHtmlAdsterraBanner(false), 1200);
   setTimeout(() => syncHtmlAdsterraBanner(true), 4500);
 }
@@ -7856,17 +8056,18 @@ function syncHtmlAdsterraBanner(finalCheck = false) {
     return;
   }
 
-  if (inner.children.length === 0) {
-    document.body.classList.remove("html-banner-hidden");
-    reloadHtmlAdsterraBannerIfEmpty();
-  }
-
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
     document.body.classList.remove("has-html-banner");
     document.body.classList.add("html-banner-hidden");
+    inner.innerHTML = "";
     notifyHtmlBannerToAndroid(false);
     scheduleMoreMrecSync();
     return;
+  }
+
+  if (inner.children.length === 0) {
+    document.body.classList.remove("html-banner-hidden");
+    reloadHtmlAdsterraBannerIfEmpty();
   }
 
   if (hasAdsterraBannerRendered()) {
@@ -7892,8 +8093,7 @@ function initHtmlAdsterraBannerWatcher() {
     });
     observer.observe(inner, { childList: true, subtree: true, attributes: true });
   }
-  setTimeout(() => syncHtmlAdsterraBanner(false), 900);
-  setTimeout(() => syncHtmlAdsterraBanner(false), 2200);
+  setTimeout(() => syncHtmlAdsterraBanner(false), 1000);
   setTimeout(() => syncHtmlAdsterraBanner(true), 4500);
 }
 
@@ -7940,6 +8140,7 @@ function ensureAdFreeCountdownTicker() {
         if (!isAdFreePassActive()) {
           clearInterval(adFreeCountdownTimer);
           adFreeCountdownTimer = 0;
+          syncHtmlAdsterraBanner(false);
         }
         renderAdFreeCardUI();
       }, 15000);
@@ -8198,7 +8399,7 @@ function saveTransaction(e) {
     transactions = [entry, ...transactions];
   }
 
-  if (!persistAll()) {
+  if (!persistAll(KEYS.TX)) {
     transactions = prevTransactions;
     return;
   }
@@ -8251,7 +8452,7 @@ function openTxDetail(id) {
   document.getElementById("detailSheetContent").innerHTML = `
     <div style="background:var(--md-surface-container-low);border-radius:18px;padding:18px;text-align:center;margin-bottom:16px">
       <div class="sub-note" style="font-weight:700;text-transform:uppercase;letter-spacing:0.6px">${badgeText}</div>
-      <div class="num ${amtCls}" style="font-size:30px;font-weight:800;margin-top:4px">${amtSign}${money(tx.amount)}</div>
+      <div class="num ${amtCls}" style="font-size:30px;font-weight:800;margin-top:4px">${amtSign}${privMoney(tx.amount)}</div>
     </div>
     <div class="flex-between" style="padding:10px 0;border-bottom:1px solid var(--md-outline-variant)">
       <span class="sub-note">Title</span><strong data-selectable="true">${esc(tx.title)}</strong>
@@ -8291,13 +8492,14 @@ function duplicateTx(id) {
   };
   const prevTransactions = transactions;
   transactions = [copy, ...transactions];
-  if (!persistAll()) {
+  if (!persistAll(KEYS.TX)) {
     transactions = prevTransactions;
     return;
   }
   haptic(10);
   closeSheet("detailSheetScrim");
   renderAll();
+  notifyMobileForFinancialState({ includeRecurring: false });
   showSnackbar("Transaction duplicated for today");
 }
 
@@ -8308,7 +8510,7 @@ function softDeleteTx(id) {
   const prevDeleted = deletedTransactions;
   transactions = transactions.filter(t => t.id !== id);
   deletedTransactions = [{ ...tx, deletedAt: new Date().toISOString() }, ...deletedTransactions.filter(d => d.id !== id)];
-  if (!persistAll()) {
+  if (!persistAll(KEYS.TX, KEYS.TRASH)) {
     transactions = prevTransactions;
     deletedTransactions = prevDeleted;
     return;
@@ -8335,11 +8537,25 @@ function restoreDeletedTx(id, silentUndo = false) {
   if (!item) return;
   const restored = { ...item };
   delete restored.deletedAt;
+  const fallbackWal = wallets[0]?.id || "wal_cash";
+  if (!wallets.some(w => w.id === restored.walletId)) {
+    restored.walletId = fallbackWal;
+  }
+  if (restored.type === "transfer" && (!wallets.some(w => w.id === restored.toWalletId) || restored.toWalletId === restored.walletId)) {
+    const altWal = wallets.find(w => w.id !== restored.walletId);
+    if (altWal) {
+      restored.toWalletId = altWal.id;
+    } else {
+      restored.type = "expense";
+      restored.category = (categories.expense && categories.expense[0]?.name) || "Other Expense";
+      delete restored.toWalletId;
+    }
+  }
   const prevTransactions = transactions;
   const prevDeleted = deletedTransactions;
   deletedTransactions = deletedTransactions.filter(d => d.id !== id);
   transactions = [restored, ...transactions];
-  if (!persistAll()) {
+  if (!persistAll(KEYS.TX, KEYS.TRASH)) {
     transactions = prevTransactions;
     deletedTransactions = prevDeleted;
     return;
@@ -8359,7 +8575,7 @@ function permanentDeleteTxPrompt(id) {
     () => {
       const prevDeleted = deletedTransactions;
       deletedTransactions = deletedTransactions.filter(d => d.id !== id);
-      if (!persistAll()) {
+      if (!persistAll(KEYS.TRASH)) {
         deletedTransactions = prevDeleted;
         return;
       }
@@ -8379,7 +8595,7 @@ function emptyDeletedPrompt() {
     () => {
       const prevDeleted = deletedTransactions;
       deletedTransactions = [];
-      if (!persistAll()) {
+      if (!persistAll(KEYS.TRASH)) {
         deletedTransactions = prevDeleted;
         return;
       }
@@ -8443,7 +8659,7 @@ function renderDeleted() {
               </div>
             </div>
           </div>
-          <div class="tx-val num ${valCls}" style="flex-shrink:0">${valSign}${money(t.amount)}</div>
+          <div class="tx-val num ${valCls}" style="flex-shrink:0">${valSign}${privMoney(t.amount)}</div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
           <button type="button" class="m3-btn-tonal ripple-host" style="min-height:38px;font-size:12px" onclick="restoreDeletedTx(${jsAttr(t.id)})">Restore</button>
@@ -8485,7 +8701,7 @@ function txRowHTML(t) {
           </div>
         </div>
         <div class="tx-trailing">
-          <div class="tx-val num ${valCls}">${valSign}${money(t.amount)}</div>
+          <div class="tx-val num ${valCls}">${valSign}${privMoney(t.amount)}</div>
           <div class="tx-date-tiny num">${esc(t.date)}</div>
         </div>
       </div>
@@ -8611,11 +8827,14 @@ function renderActivity() {
     toBound = tmp;
   }
 
+  const hasAnyFilter = Boolean(activityTypeFilter !== "all" || activityPeriodFilter !== "all" || activityWalletFilter !== "all" || activityCategoryFilter || q);
+
   const list = [];
   for (let i = 0; i < transactions.length; i++) {
     const t = transactions[i];
     if (!t) continue;
     if (activityTypeFilter !== "all" && t.type !== activityTypeFilter) continue;
+    if (activityCategoryFilter && t.category !== activityCategoryFilter) continue;
     const wId = t.walletId || defaultWalId;
     if (activityWalletFilter !== "all" && wId !== activityWalletFilter && !(t.type === "transfer" && t.toWalletId === activityWalletFilter)) continue;
 
@@ -8643,6 +8862,9 @@ function renderActivity() {
       const da = String(a.date || "");
       const db = String(b.date || "");
       if (da !== db) return db > da ? 1 : -1;
+      const ca = Number(a.createdAt) || 0;
+      const cb = Number(b.createdAt) || 0;
+      if (ca !== cb) return cb - ca;
       const ia = String(a.id || "");
       const ib = String(b.id || "");
       return ib > ia ? 1 : (ib < ia ? -1 : 0);
@@ -8650,11 +8872,13 @@ function renderActivity() {
   }
 
   lastFilteredActivityList = list;
-  document.getElementById("activityResultCount").textContent = `${list.length} entr${list.length === 1 ? "y" : "ies"}`;
+  document.getElementById("activityResultCount").textContent = activityCategoryFilter
+    ? `${list.length} entr${list.length === 1 ? "y" : "ies"} · ${activityCategoryFilter}`
+    : `${list.length} entr${list.length === 1 ? "y" : "ies"}`;
 
   const sumBar = document.getElementById("activityFilteredSummary");
   if (sumBar) {
-    if (!list.length) {
+    if (!list.length && !hasAnyFilter) {
       sumBar.style.display = "none";
       sumBar.innerHTML = "";
     } else {
@@ -8673,14 +8897,18 @@ function renderActivity() {
           <span class="num negative">−${privMoney(fOut)}</span>
           <span class="num" style="font-weight:700;color:var(--md-on-surface)">Net: ${privSignedMoney(fNet)}</span>
         </div>
-        <button type="button" class="text-action-btn" style="min-height:28px;padding:0 6px" onclick="exportFilteredCSV()">Export CSV</button>
+        <div style="display:flex;align-items:center;gap:4px;flex-shrink:0">
+          ${hasAnyFilter ? '<button type="button" class="text-action-btn" style="min-height:28px;padding:0 6px" onclick="clearActivityFilters()">Clear</button>' : ""}
+          ${list.length ? '<button type="button" class="text-action-btn" style="min-height:28px;padding:0 6px" onclick="exportFilteredCSV()">Export CSV</button>' : ""}
+        </div>
       `;
     }
   }
 
   const container = document.getElementById("activityGroupedContainer");
   if (!list.length) {
-    container.innerHTML = emptyHTML("No Matching Entries", "Adjust search filters or tap Record to log a transaction.");
+    container.innerHTML = emptyHTML("No Matching Entries", "Adjust search filters or tap Record to log a transaction.") +
+      (hasAnyFilter ? '<button type="button" class="m3-btn-tonal ripple-host" style="width:100%;margin-top:10px" onclick="clearActivityFilters()">Reset All Filters</button>' : "");
     return;
   }
 
@@ -8731,10 +8959,7 @@ function selectChartMonth(idx) {
 
 function renderAnalytics() {
   const curMonth = todayStr().slice(0, 7);
-  const d30 = new Date();
-  d30.setDate(d30.getDate() - 30);
-  const cutoff = formatLocalDate(d30);
-  const agg = buildTxAggregates(curMonth, cutoff);
+  const agg = (_frameAgg && _frameAggMonth === curMonth) ? _frameAgg : buildTxAggregates(curMonth);
   const fin = getFinancialAlertState(agg);
   const beCard = document.getElementById("anaBreakEvenCard");
   if (beCard) {
@@ -8746,14 +8971,14 @@ function renderAnalytics() {
       const lossVal = Math.abs(fin.monthNet);
       const statusLabel = inLoss ? "Monthly Loss" : "Monthly Profit / Surplus";
       const targetLabel = inLoss ? "Needed to Recover / Profit" : "Safe Buffer Before Loss";
-      const targetVal = inLoss ? `Break-even ${money(lossVal)} · Profit >${money(lossVal)}` : `${money(fin.monthNet)} (${fin.monthMarginPct.toFixed(1)}% margin)`;
+      const targetVal = inLoss ? `Break-even ${privMoney(lossVal)} · Profit >${privMoney(lossVal)}` : `${privMoney(fin.monthNet)} (${fin.monthMarginPct.toFixed(1)}% margin)`;
       beCard.innerHTML = `
         <div class="flex-between" style="margin-bottom:8px">
           <div>
             <div style="font-size:13.5px;font-weight:700">${esc(fin.curLabel)} Profit &amp; Loss Monitor</div>
             <div class="sub-note">${esc(statusLabel)} &amp; break-even guidance</div>
           </div>
-          <span class="num ${inLoss ? "negative" : "positive"}" style="font-size:15px;font-weight:800">${inLoss ? "−" : "+"}${money(lossVal)}</span>
+          <span class="num ${inLoss ? "negative" : "positive"}" style="font-size:15px;font-weight:800">${settings.hideBalances ? maskMoneyStr() : `${inLoss ? "−" : "+"}${money(lossVal)}`}</span>
         </div>
         <div style="padding-top:10px;border-top:1px solid var(--md-outline-variant);display:flex;justify-content:space-between;gap:10px;font-size:12.5px">
           <span style="color:var(--md-on-surface-variant);font-weight:500">${esc(targetLabel)}</span>
@@ -8763,29 +8988,30 @@ function renderAnalytics() {
     }
   }
 
-  document.getElementById("anaDailyAvg").textContent = money(agg.expense30 / 30);
+  document.getElementById("anaDailyAvg").textContent = privMoney(agg.expense30 / 30);
 
   const sortedCats = Object.entries(agg.expenseCatTotals).sort((a, b) => b[1] - a[1]);
   const totalOut = agg.allOut;
 
-  document.getElementById("anaTotalOutflow").textContent = money(totalOut);
+  document.getElementById("anaTotalOutflow").textContent = privMoney(totalOut);
   if (sortedCats.length) {
     document.getElementById("anaTopCat").textContent = sortedCats[0][0];
-    document.getElementById("anaTopCatVal").textContent = money(sortedCats[0][1]);
+    document.getElementById("anaTopCatVal").textContent = privMoney(sortedCats[0][1]);
   } else {
     document.getElementById("anaTopCat").textContent = "None";
-    document.getElementById("anaTopCatVal").textContent = money(0);
+    document.getElementById("anaTopCatVal").textContent = privMoney(0);
   }
 
   document.getElementById("anaCategoryBreakdown").innerHTML = sortedCats.length
     ? sortedCats.map(([name, val]) => {
         const pct = totalOut > 0 ? (val / totalOut) * 100 : 0;
         return `
-          <div class="dist-row">
-            <div class="dist-name" title="${esc(name)}">${esc(name)}</div>
+          <button type="button" class="dist-row clickable ripple-host" onclick="openCategoryActivityFilter(${jsAttr(name)})" title="Filter Activity by ${esc(name)}">
+            <div class="dist-name">${esc(name)}</div>
             <div class="dist-track"><div class="dist-fill" style="width:${pct}%"></div></div>
-            <div class="dist-val num">${money(val)}</div>
-          </div>
+            <div class="dist-pct num">${pct.toFixed(0)}%</div>
+            <div class="dist-val num">${privMoney(val)}</div>
+          </button>
         `;
       }).join("")
     : emptyHTML("No Expense Data", "Category spending proportions will appear once expenses are logged.");
@@ -8814,8 +9040,9 @@ function renderAnalytics() {
   }
 
   const activeM = months[selectedChartIdx] || months[5];
+  const activeNet = activeM.inc - activeM.exp;
   document.getElementById("chartSelectedReadout").innerHTML =
-    `<strong>${activeM.fullLabel}:</strong> <span class="positive num">+${money(activeM.inc)}</span> / <span class="negative num">−${money(activeM.exp)}</span>`;
+    `<strong>${esc(activeM.fullLabel)}:</strong> <span class="positive num">+${privMoney(activeM.inc)}</span> / <span class="negative num">−${privMoney(activeM.exp)}</span> <span class="num" style="opacity:0.85">· Net ${privSignedMoney(activeNet)}</span>`;
 
   const maxV = Math.max(1, ...months.flatMap(m => [m.inc, m.exp]));
   const W = 420;
@@ -8856,27 +9083,42 @@ function renderAnalytics() {
    ========================================================================== */
 function saveOverallBudget() {
   const val = Number(document.getElementById("budgetOverallInput").value);
-  if (!Number.isFinite(val) || val < 0) {
+  if (!Number.isFinite(val) || val < 0 || val > 1e12) {
     showSnackbar("Enter a valid non-negative amount");
     return;
   }
   const prevBudget = settings.budget;
   settings.budget = Math.round(val * 100) / 100;
-  if (!persistAll()) {
+  if (!persistAll(KEYS.SET)) {
     settings.budget = prevBudget;
     return;
   }
   renderAll();
-  showSnackbar("Monthly spending cap saved");
+  showSnackbar(settings.budget > 0 ? "Monthly spending cap saved" : "Monthly spending cap cleared");
+}
+
+function clearOverallBudget() {
+  haptic(6);
+  const prevBudget = settings.budget;
+  settings.budget = 0;
+  if (!persistAll(KEYS.SET)) {
+    settings.budget = prevBudget;
+    return;
+  }
+  renderAll();
+  showSnackbar("Monthly spending cap cleared");
 }
 
 function setCatBudget(catName, raw) {
   const val = Number(raw);
-  if (!Number.isFinite(val) || val < 0) return;
+  if (!Number.isFinite(val) || val < 0 || val > 1e12) {
+    showSnackbar("Enter a valid category limit");
+    return;
+  }
   const prevBudgets = { ...settings.categoryBudgets };
   if (val === 0) delete settings.categoryBudgets[catName];
   else settings.categoryBudgets[catName] = Math.round(val * 100) / 100;
-  if (!persistAll()) {
+  if (!persistAll(KEYS.SET)) {
     settings.categoryBudgets = prevBudgets;
     return;
   }
@@ -8888,20 +9130,22 @@ function setCatBudget(catName, raw) {
 function renderBudget() {
   document.getElementById("budgetCurrencyCode").textContent = settings.currency;
   const curMonth = todayStr().slice(0, 7);
-  const agg = buildTxAggregates(curMonth);
+  const agg = (_frameAgg && _frameAggMonth === curMonth) ? _frameAgg : buildTxAggregates(curMonth);
   const spent = agg.monthOut;
 
   const cap = settings.budget;
   document.getElementById("budgetOverallInput").value = cap > 0 ? cap : "";
-  document.getElementById("budgetMonthSpent").textContent = money(spent);
+  const clearBtn = document.getElementById("budgetClearBtn");
+  if (clearBtn) clearBtn.style.display = cap > 0 ? "inline-flex" : "none";
+  document.getElementById("budgetMonthSpent").textContent = privMoney(spent);
 
   const left = Math.max(0, cap - spent);
-  document.getElementById("budgetMonthLeft").textContent = money(left);
+  document.getElementById("budgetMonthLeft").textContent = privMoney(left);
 
   const now = new Date();
   const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
   const remDays = Math.max(1, daysInMonth - now.getDate() + 1);
-  document.getElementById("budgetDailySafe").textContent = `${money(cap > 0 ? left / remDays : 0)} / day`;
+  document.getElementById("budgetDailySafe").textContent = `${privMoney(cap > 0 ? left / remDays : 0)} / day`;
 
   const bar = document.getElementById("budgetMainBar");
   const pct = cap > 0 ? Math.min(100, (spent / cap) * 100) : 0;
@@ -8912,7 +9156,7 @@ function renderBudget() {
   if (cap <= 0) {
     note.textContent = "Set an overall monthly limit above to monitor spending velocity.";
   } else if (spent > cap) {
-    note.innerHTML = `<span class="negative" style="font-weight:700">Limit Exceeded:</span> Over budget by ${money(spent - cap)}.`;
+    note.innerHTML = `<span class="negative" style="font-weight:700">Limit Exceeded:</span> Over budget by ${privMoney(spent - cap)}.`;
   } else {
     note.textContent = `${((spent / cap) * 100).toFixed(1)}% utilized with ${remDays} day(s) remaining in this cycle.`;
   }
@@ -8932,7 +9176,7 @@ function renderBudget() {
             <div class="tx-leading" style="width:36px;height:36px">${iconSvg(cat.icon)}</div>
             <div style="min-width:0">
               <div class="tx-name">${esc(cat.name)}</div>
-              <div class="sub-note num">Spent: ${money(cSpent)}</div>
+              <div class="sub-note num">Spent: ${privMoney(cSpent)}</div>
             </div>
           </div>
           <input class="m3-input num" type="number" min="0" step="1" style="width:104px;min-height:40px;padding:6px 10px;font-size:12.5px"
@@ -8944,7 +9188,7 @@ function renderBudget() {
     `;
   }).join("");
 
-  document.getElementById("budgetCatSumLabel").textContent = `Allocated: ${money(allocSum)}`;
+  document.getElementById("budgetCatSumLabel").textContent = `Allocated: ${privMoney(allocSum)}`;
 }
 
 /* ==========================================================================
@@ -8976,7 +9220,7 @@ function saveWallet(e) {
   const prevWallets = wallets;
   wallets = [...wallets, newWal];
 
-  if (!persistAll()) {
+  if (!persistAll(KEYS.WAL)) {
     wallets = prevWallets;
     return;
   }
@@ -9020,7 +9264,7 @@ function deleteWalletPrompt(id) {
   openConfirmSheet("Remove Wallet", "Delete this account/wallet permanently?", "Remove", () => {
     const prevWallets = wallets;
     wallets = wallets.filter(w => w.id !== id);
-    if (!persistAll()) {
+    if (!persistAll(KEYS.WAL)) {
       wallets = prevWallets;
       return;
     }
@@ -9032,7 +9276,8 @@ function deleteWalletPrompt(id) {
 function renderWalletsManager() {
   const sub = document.getElementById("moreWalletsSub");
   if (sub) sub.textContent = `${wallets.length} active wallet${wallets.length === 1 ? "" : "s"}`;
-  const agg = buildTxAggregates();
+  const curMonth = todayStr().slice(0, 7);
+  const agg = (_frameAgg && _frameAggMonth === curMonth) ? _frameAgg : buildTxAggregates(curMonth);
   document.getElementById("walletsManagerList").innerHTML = wallets.map(w => {
     const ws = agg.walletStats[w.id];
     const bal = ws ? ((ws.inc + (ws.trIn || 0)) - (ws.exp + (ws.trOut || 0))) : 0;
@@ -9103,7 +9348,7 @@ function saveLoan(e) {
   const dueDate = isValidIsoDateStr(dueDateRaw) ? dueDateRaw : "";
   const note = document.getElementById("loanNoteField").value.trim().slice(0, 140);
 
-  if (!person || !Number.isFinite(amount) || amount <= 0) {
+  if (!person || !Number.isFinite(amount) || amount <= 0 || amount > 1e12) {
     showSnackbar("Enter a valid person name and amount");
     return;
   }
@@ -9134,7 +9379,7 @@ function saveLoan(e) {
     }, ...loans];
   }
 
-  if (!persistAll()) {
+  if (!persistAll(KEYS.LOANS)) {
     loans = prevLoans;
     return;
   }
@@ -9156,7 +9401,7 @@ function openLoanPaySheet(loanId) {
   loanPayWalletId = wallets[0]?.id || "";
   document.getElementById("loanPayForm").reset();
   document.getElementById("loanPaySheetTitle").textContent = item.kind === "receivable" ? `Collect from ${item.person}` : `Repay ${item.person}`;
-  document.getElementById("loanPaySheetSub").textContent = `Remaining: ${money(rem)} of ${money(item.amount)}`;
+  document.getElementById("loanPaySheetSub").textContent = `Remaining: ${privMoney(rem)} of ${privMoney(item.amount)}`;
   document.getElementById("loanPayAmountField").value = rem;
   document.getElementById("loanPayAmountField").max = rem;
   document.getElementById("loanPayPostLedger").checked = true;
@@ -9202,7 +9447,7 @@ function saveLoanPayment(e) {
   if (!item) return;
   const rem = Math.max(0, Math.round(((Number(item.amount) || 0) - (Number(item.paid) || 0)) * 100) / 100);
   const rawPay = Number(document.getElementById("loanPayAmountField").value);
-  if (!Number.isFinite(rawPay) || rawPay <= 0) {
+  if (!Number.isFinite(rawPay) || rawPay <= 0 || rawPay > 1e12) {
     showSnackbar("Enter a valid positive payment amount");
     return;
   }
@@ -9235,7 +9480,8 @@ function saveLoanPayment(e) {
     }, ...transactions];
   }
 
-  if (!persistAll()) {
+  const savedOk = postLedger ? persistAll(KEYS.LOANS, KEYS.TX) : persistAll(KEYS.LOANS);
+  if (!savedOk) {
     loans = prevLoans;
     transactions = prevTx;
     return;
@@ -9250,7 +9496,7 @@ function deleteLoanPrompt(id) {
   openConfirmSheet("Delete Loan Record", "Remove this loan / due entry permanently?", "Delete", () => {
     const prevLoans = loans;
     loans = loans.filter(l => l.id !== id);
-    if (!persistAll()) {
+    if (!persistAll(KEYS.LOANS)) {
       loans = prevLoans;
       return;
     }
@@ -9404,11 +9650,11 @@ function saveGoal(e) {
   const deadlineRaw = document.getElementById("goalDeadlineField").value;
   const deadline = isValidIsoDateStr(deadlineRaw) ? deadlineRaw : "";
 
-  if (!title || !Number.isFinite(target) || target <= 0) {
+  if (!title || !Number.isFinite(target) || target <= 0 || target > 1e12 || !Number.isFinite(savedRaw) || savedRaw < 0 || savedRaw > 1e12) {
     showSnackbar("Enter a valid goal name and target amount");
     return;
   }
-  const saved = Number.isFinite(savedRaw) && savedRaw >= 0 ? Math.round(savedRaw * 100) / 100 : 0;
+  const saved = Math.round(savedRaw * 100) / 100;
 
   const prevGoals = goals;
   if (editingGoalId) {
@@ -9432,7 +9678,7 @@ function saveGoal(e) {
     }, ...goals];
   }
 
-  if (!persistAll()) {
+  if (!persistAll(KEYS.GOALS)) {
     goals = prevGoals;
     return;
   }
@@ -9449,7 +9695,7 @@ function openGoalAdjustSheet(goalId, mode = "deposit") {
   goalAdjWalletId = wallets[0]?.id || "";
   document.getElementById("goalAdjustForm").reset();
   document.getElementById("goalAdjSheetTitle").textContent = g.title;
-  document.getElementById("goalAdjSheetSub").textContent = `Saved ${money(g.saved)} of ${money(g.target)} target`;
+  document.getElementById("goalAdjSheetSub").textContent = `Saved ${privMoney(g.saved)} of ${privMoney(g.target)} target`;
   document.getElementById("goalAdjPostLedger").checked = false;
   setGoalAdjMode(mode);
   renderGoalAdjWalletGrid();
@@ -9490,7 +9736,7 @@ function saveGoalAdjustment(e) {
   const g = goals.find(x => x.id === adjustingGoalId);
   if (!g) return;
   const rawAmt = Number(document.getElementById("goalAdjAmountField").value);
-  if (!Number.isFinite(rawAmt) || rawAmt <= 0) {
+  if (!Number.isFinite(rawAmt) || rawAmt <= 0 || rawAmt > 1e12) {
     showSnackbar("Enter a valid positive amount");
     return;
   }
@@ -9502,7 +9748,7 @@ function saveGoalAdjustment(e) {
   }
 
   const nextSaved = goalAdjMode === "deposit"
-    ? Math.round((curSaved + amt) * 100) / 100
+    ? Math.min(1e12, Math.round((curSaved + amt) * 100) / 100)
     : Math.max(0, Math.round((curSaved - amt) * 100) / 100);
   const postLedger = Boolean(document.getElementById("goalAdjPostLedger").checked);
   const chosenWal = goalAdjWalletId || wallets[0]?.id || "wal_cash";
@@ -9529,7 +9775,8 @@ function saveGoalAdjustment(e) {
     }, ...transactions];
   }
 
-  if (!persistAll()) {
+  const savedOk = postLedger ? persistAll(KEYS.GOALS, KEYS.TX) : persistAll(KEYS.GOALS);
+  if (!savedOk) {
     goals = prevGoals;
     transactions = prevTx;
     return;
@@ -9543,7 +9790,7 @@ function deleteGoalPrompt(id) {
   openConfirmSheet("Delete Goal", "Remove this savings goal permanently?", "Delete", () => {
     const prevGoals = goals;
     goals = goals.filter(g => g.id !== id);
-    if (!persistAll()) {
+    if (!persistAll(KEYS.GOALS)) {
       goals = prevGoals;
       return;
     }
@@ -9699,7 +9946,11 @@ function saveCategory(e) {
     categories[catFormType] = [...list, { name: clean, icon: chosenCatIcon }];
   }
 
-  if (!persistAll()) {
+  const renamedCat = Boolean(editingCatName && editingCatName !== clean);
+  const catSavedOk = renamedCat
+    ? persistAll(KEYS.CAT, KEYS.TX, KEYS.TRASH, KEYS.REC, KEYS.SET)
+    : persistAll(KEYS.CAT);
+  if (!catSavedOk) {
     categories[catFormType] = prevSnapshot.cats;
     transactions = prevSnapshot.transactions;
     deletedTransactions = prevSnapshot.deletedTransactions;
@@ -9742,7 +9993,7 @@ function deleteCategoryPrompt(type, name) {
     const prevBudgets = { ...settings.categoryBudgets };
     categories[type] = categories[type].filter(c => c.name !== name);
     delete settings.categoryBudgets[name];
-    if (!persistAll()) {
+    if (!persistAll(KEYS.CAT, KEYS.SET)) {
       categories[type] = prevCats;
       settings.categoryBudgets = prevBudgets;
       return;
@@ -9753,7 +10004,8 @@ function deleteCategoryPrompt(type, name) {
 }
 
 function renderCategories() {
-  const agg = buildTxAggregates();
+  const curMonth = todayStr().slice(0, 7);
+  const agg = (_frameAgg && _frameAggMonth === curMonth) ? _frameAgg : buildTxAggregates(curMonth);
   for (const type of ["income", "expense"]) {
     const el = document.getElementById(type === "income" ? "catIncomeList" : "catExpenseList");
     const list = categories[type] || [];
@@ -9830,7 +10082,7 @@ function saveRecurring(e) {
     nextDate
   }];
 
-  if (!persistAll()) {
+  if (!persistAll(KEYS.REC)) {
     recurringItems = prevRec;
     return;
   }
@@ -9873,12 +10125,13 @@ function postSingleRecurring(recId) {
   }, ...transactions];
 
   item.nextDate = advanceDate(item.nextDate, item.freq);
-  if (!persistAll()) {
+  if (!persistAll(KEYS.TX, KEYS.REC)) {
     transactions = prevTransactions;
     item.nextDate = prevNextDate;
     return;
   }
   renderAll();
+  notifyMobileForFinancialState({ includeRecurring: false });
   showSnackbar(`Posted "${item.title}" to ledger`);
 }
 
@@ -9907,12 +10160,13 @@ function postAllDueRecurring() {
   });
   transactions = [...newEntries, ...transactions];
 
-  if (!persistAll()) {
+  if (!persistAll(KEYS.TX, KEYS.REC)) {
     transactions = prevTransactions;
     prevDates.forEach(([item, oldDate]) => { item.nextDate = oldDate; });
     return;
   }
   renderAll();
+  notifyMobileForFinancialState({ includeRecurring: false });
   showSnackbar(`Posted ${due.length} scheduled transaction(s)`);
 }
 
@@ -9920,7 +10174,7 @@ function deleteRecurring(recId) {
   openConfirmSheet("Delete Schedule", "Remove this recurring transaction schedule?", "Delete", () => {
     const prevRec = recurringItems;
     recurringItems = recurringItems.filter(r => r.id !== recId);
-    if (!persistAll()) {
+    if (!persistAll(KEYS.REC)) {
       recurringItems = prevRec;
       return;
     }
@@ -9950,7 +10204,7 @@ function renderRecurring() {
               <div class="sub-note num">${esc(r.category)} · ${esc(getWalletName(r.walletId))} · ${r.freq === "weekly" ? "Weekly" : "Monthly"} · Next: ${esc(r.nextDate)}</div>
             </div>
           </div>
-          <div class="num ${isInc ? "positive" : "negative"}" style="font-weight:700">${isInc ? "+" : "−"}${money(r.amount)}</div>
+          <div class="num ${isInc ? "positive" : "negative"}" style="font-weight:700">${isInc ? "+" : "−"}${privMoney(r.amount)}</div>
         </div>
         <div style="display:flex;gap:8px;margin-top:12px">
           <button type="button" class="m3-btn-tonal ripple-host" style="flex:1;min-height:38px;font-size:12px" onclick="postSingleRecurring(${jsAttr(r.id)})">Log Now</button>
@@ -10008,7 +10262,7 @@ function togglePinLockSetting(enabled) {
     settings.secQuestion = "";
     settings.secAnswer = "";
     settings.autoLockMins = 0;
-    persistAll();
+    persistAll(KEYS.SET);
     renderSettingsUI();
     updateNotificationBadge();
     showSnackbar("App PIN lock disabled");
@@ -10016,6 +10270,9 @@ function togglePinLockSetting(enabled) {
 }
 
 function cancelPinSetup() {
+  pinBuffer = "";
+  pinTempFirst = "";
+  pendingPinToSave = "";
   document.getElementById("pinLockScreen").classList.remove("active");
   syncAndroidPinLockState(false);
   renderSettingsUI();
@@ -10057,6 +10314,19 @@ function triggerPinErrorFeedback(message) {
   }
 }
 
+function flushPostUnlockQueues() {
+  if (pendingNotifTarget) {
+    const target = pendingNotifTarget;
+    pendingNotifTarget = null;
+    setTimeout(() => window.openAsbilyNotifTarget(target.view, target.action), 180);
+  }
+  if (pendingAutoUpdateVersion) {
+    const queuedVer = pendingAutoUpdateVersion;
+    pendingAutoUpdateVersion = "";
+    setTimeout(() => maybeAutoShowUpdatePopup(queuedVer), 260);
+  }
+}
+
 function evaluatePinBuffer() {
   if (pinMode === "unlock") {
     if (pinBuffer === settings.pin) {
@@ -10065,6 +10335,7 @@ function evaluatePinBuffer() {
       syncAndroidPinLockState(false);
       pinBuffer = "";
       resetAutoLockTimer();
+      flushPostUnlockQueues();
     } else {
       pinBuffer = "";
       updatePinDots();
@@ -10106,7 +10377,7 @@ function saveSecurityRecovery(e) {
   settings.secQuestion = q;
   settings.secAnswer = a;
   pendingPinToSave = "";
-  persistAll();
+  persistAll(KEYS.SET);
   closeSheet("pinSetupSecurityScrim");
   renderSettingsUI();
   updateNotificationBadge();
@@ -10130,12 +10401,13 @@ function verifySecurityAnswer() {
   const inputAns = document.getElementById("verifySecAnswerInput").value.trim().toLowerCase();
   if (inputAns && inputAns === settings.secAnswer) {
     settings.pin = "";
-    persistAll();
+    persistAll(KEYS.SET);
     closeSheet("pinRecoveryScrim");
     document.getElementById("pinLockScreen").classList.remove("active");
     syncAndroidPinLockState(false);
     renderSettingsUI();
     showSnackbar("Identity verified! PIN has been removed.");
+    flushPostUnlockQueues();
   } else {
     showSnackbar("Incorrect security answer.");
   }
@@ -10156,7 +10428,7 @@ function emergencyResetApp() {
 /* Auto-Lock Timer */
 function changeAutoLock() {
   settings.autoLockMins = Number(document.getElementById("settingAutoLockSelect").value);
-  persistAll();
+  persistAll(KEYS.SET);
   resetAutoLockTimer();
   showSnackbar(settings.autoLockMins > 0 ? `Auto-lock set to ${settings.autoLockMins} min` : "Auto-lock disabled");
 }
@@ -10182,13 +10454,13 @@ function resetAutoLockTimer() {
 function setTheme(dark) {
   haptic(8);
   settings.dark = Boolean(dark);
-  persistAll();
+  persistAll(KEYS.SET);
   renderSettingsUI();
 }
 
 function setHaptics(enabled) {
   settings.haptics = Boolean(enabled);
-  persistAll();
+  persistAll(KEYS.SET);
   if (settings.haptics) haptic(12);
   renderSettingsUI();
 }
@@ -10196,21 +10468,21 @@ function setHaptics(enabled) {
 function setAccent(accentName) {
   haptic(8);
   settings.accent = accentName;
-  persistAll();
+  persistAll(KEYS.SET);
   renderSettingsUI();
-  renderAnalytics();
+  if (currentView === "analytics") renderAnalytics();
 }
 
 function changeCurrency() {
   settings.currency = document.getElementById("settingCurrencySelect").value;
-  persistAll();
+  persistAll(KEYS.SET);
   renderAll();
   showSnackbar(`Currency set to ${settings.currency}`);
 }
 
 function changeNumFormat() {
   settings.numFormat = document.getElementById("settingNumFormatSelect").value;
-  persistAll();
+  persistAll(KEYS.SET);
   renderAll();
   showSnackbar("Number grouping format updated");
 }
@@ -10878,7 +11150,7 @@ function buildSafeSettingsBackupPayload() {
     accent: ["obsidian", "emerald", "cobalt", "teal"].includes(settings.accent) ? settings.accent : "obsidian",
     budget: Number.isFinite(Number(settings.budget)) && Number(settings.budget) >= 0 ? Number(settings.budget) : 0,
     categoryBudgets: sanitizeCategoryBudgets(settings.categoryBudgets),
-    autoLockMins: [0, 1, 5, 15].includes(Number(settings.autoLockMins)) ? Number(settings.autoLockMins) : 0,
+    autoLockMins: [0, 1, 3, 5, 15].includes(Number(settings.autoLockMins)) ? Number(settings.autoLockMins) : 0,
     mobileNotifs: settings.mobileNotifs !== undefined ? Boolean(settings.mobileNotifs) : true
   };
 }
@@ -11103,7 +11375,7 @@ function processImportedJSONText(rawText) {
         .filter(Boolean)
     : [];
 
-  const restoredWallets = parsedWallets.length ? parsedWallets : structuredClone(DEFAULT_WALLETS);
+  const restoredWallets = parsedWallets.length ? parsedWallets : cloneData(DEFAULT_WALLETS);
   const validWalletIds = new Set(restoredWallets.map(w => w.id));
   const fallbackWalId = restoredWallets[0]?.id || "wal_cash";
 
@@ -11160,8 +11432,8 @@ function processImportedJSONText(rawText) {
     income: dedupeCats(data.categories.income),
     expense: dedupeCats(data.categories.expense)
   };
-  if (!restoredCats.income.length) restoredCats.income = structuredClone(DEFAULT_CATS.income);
-  if (!restoredCats.expense.length) restoredCats.expense = structuredClone(DEFAULT_CATS.expense);
+  if (!restoredCats.income.length) restoredCats.income = cloneData(DEFAULT_CATS.income);
+  if (!restoredCats.expense.length) restoredCats.expense = cloneData(DEFAULT_CATS.expense);
 
   const seenRecIds = new Set();
   const restoredRecurring = Array.isArray(data.recurringItems)
@@ -11235,7 +11507,7 @@ function processImportedJSONText(rawText) {
           accent: ["obsidian", "emerald", "cobalt", "teal"].includes(s.accent) ? s.accent : settings.accent,
           budget: Number.isFinite(Number(s.budget)) && Number(s.budget) >= 0 ? Math.round(Number(s.budget) * 100) / 100 : settings.budget,
           categoryBudgets: s.categoryBudgets && typeof s.categoryBudgets === "object" && !Array.isArray(s.categoryBudgets) ? sanitizeCategoryBudgets(s.categoryBudgets) : settings.categoryBudgets,
-          autoLockMins: [0, 1, 5, 15].includes(Number(s.autoLockMins)) ? Number(s.autoLockMins) : settings.autoLockMins,
+          autoLockMins: [0, 1, 3, 5, 15].includes(Number(s.autoLockMins)) ? Number(s.autoLockMins) : settings.autoLockMins,
           mobileNotifs: s.mobileNotifs !== undefined ? Boolean(s.mobileNotifs) : settings.mobileNotifs,
           pin: prevSnapshot.settings.pin,
           secQuestion: prevSnapshot.settings.secQuestion,
@@ -11428,8 +11700,8 @@ function confirmWipeAll() {
       };
       transactions = [];
       deletedTransactions = [];
-      categories = structuredClone(DEFAULT_CATS);
-      wallets = structuredClone(DEFAULT_WALLETS);
+      categories = cloneData(DEFAULT_CATS);
+      wallets = cloneData(DEFAULT_WALLETS);
       recurringItems = [];
       loans = [];
       goals = [];
@@ -11443,6 +11715,7 @@ function confirmWipeAll() {
       activityTypeFilter = "all";
       activityPeriodFilter = "all";
       activityWalletFilter = "all";
+      activityCategoryFilter = "";
       activityCustomFrom = "";
       activityCustomTo = "";
       lastFilteredActivityList = [];
@@ -11567,6 +11840,9 @@ function renderAll(opts = {}) {
           fabEl.classList.toggle("is-scrolled", fabScrolled);
         }
       }
+      if (currentView === "more") {
+        scheduleMoreMrecSync();
+      }
     });
   }, { passive: true });
 
@@ -11658,7 +11934,7 @@ function renderAll(opts = {}) {
     swCard = null;
     swBg = null;
     swLocked = null;
-  });
+  }, { passive: true });
 
   // 4. Android Pull-to-Refresh at top of scroll
   let ptrStartY = 0;
@@ -11707,7 +11983,7 @@ function renderAll(opts = {}) {
       ptrEl.style.transform = "translateX(-50%) translateY(-56px) scale(0.8)";
     }
     ptrDist = 0;
-  });
+  }, { passive: true });
 })();
 
 /* ==========================================================================
@@ -11718,12 +11994,15 @@ function syncOfflineBanner() {
   if (banner) banner.style.display = navigator.onLine ? "none" : "flex";
 }
 
-window.addEventListener("online", syncOfflineBanner);
-window.addEventListener("offline", syncOfflineBanner);
-
 window.openAsbilyNotifTarget = function (view, action) {
   const pinLocked = document.getElementById("pinLockScreen")?.classList.contains("active");
-  if (pinLocked) return;
+  if (pinLocked) {
+    pendingNotifTarget = {
+      view: typeof view === "string" ? view : "",
+      action: typeof action === "string" ? action : ""
+    };
+    return;
+  }
   if (view && VIEW_TITLES[view]) {
     switchView(view, { ensureMoreParent: SUB_VIEWS.includes(view) });
   }
@@ -11741,6 +12020,10 @@ function handleLaunchShortcuts() {
 
   const pathClean = location.pathname.replace(/\/+$/, "");
   const routeDocMap = {
+    "/expense/privacy": "privacy",
+    "/expense/terms": "terms",
+    "/expense/licenses": "licenses",
+    "/expense/open-source-licenses": "open-source-licenses",
     "/expense-tracker": "website",
     "/expense-tracker/privacy": "privacy",
     "/expense-tracker/terms": "terms",
@@ -11770,11 +12053,11 @@ function handleLaunchShortcuts() {
 const ABOUT_DOCS = {
   website: {
     title: "Official Website",
-    subtitle: "Asbily Expense Tracker · Product Page",
+    subtitle: "apps.asbily.com/expense · Product Page",
     copyLabel: "Copy Page URL",
-    copyValue: "https://platforms.asbily.com/expense-tracker/",
+    copyValue: "https://apps.asbily.com/expense",
     openLabel: "Open Page",
-    openHref: "https://platforms.asbily.com/expense-tracker/",
+    openHref: "https://apps.asbily.com/expense",
     sections: [
       {
         heading: "Asbily Expense Tracker",
@@ -11782,7 +12065,7 @@ const ABOUT_DOCS = {
       },
       {
         heading: "Official Portal",
-        body: "Tap Open Page below to view release notes, documentation, and product updates on the official Asbily website."
+        body: "Tap Open Page below to visit https://apps.asbily.com/expense for product details, release notes, and updates."
       }
     ]
   },
@@ -11808,9 +12091,9 @@ const ABOUT_DOCS = {
     title: "Privacy Policy",
     subtitle: "Local-first privacy & data protection",
     copyLabel: "Copy Page URL",
-    copyValue: "https://platforms.asbily.com/expense-tracker/privacy",
+    copyValue: "https://apps.asbily.com/expense/privacy",
     openLabel: "Open Page",
-    openHref: "https://platforms.asbily.com/expense-tracker/privacy",
+    openHref: "https://apps.asbily.com/expense/privacy",
     sections: [
       {
         heading: "Local-First Ledger Storage",
@@ -11826,9 +12109,9 @@ const ABOUT_DOCS = {
     title: "Terms of Service",
     subtitle: "Usage terms & backup guidelines",
     copyLabel: "Copy Page URL",
-    copyValue: "https://platforms.asbily.com/expense-tracker/terms",
+    copyValue: "https://apps.asbily.com/expense/terms",
     openLabel: "Open Page",
-    openHref: "https://platforms.asbily.com/expense-tracker/terms",
+    openHref: "https://apps.asbily.com/expense/terms",
     sections: [
       {
         heading: "Usage & Personal Bookkeeping",
@@ -11844,9 +12127,9 @@ const ABOUT_DOCS = {
     title: "Asbily Licenses",
     subtitle: "Asbily Platforms software license",
     copyLabel: "Copy Page URL",
-    copyValue: "https://platforms.asbily.com/expense-tracker/licenses",
+    copyValue: "https://apps.asbily.com/expense/licenses",
     openLabel: "Open Page",
-    openHref: "https://platforms.asbily.com/expense-tracker/licenses",
+    openHref: "https://apps.asbily.com/expense/licenses",
     sections: [
       {
         heading: "Asbily Platforms Brand & App License",
@@ -11862,9 +12145,9 @@ const ABOUT_DOCS = {
     title: "Open Source Licenses",
     subtitle: "Third-party typography & UI notices",
     copyLabel: "Copy Page URL",
-    copyValue: "https://platforms.asbily.com/expense-tracker/open-source-licenses",
+    copyValue: "https://apps.asbily.com/expense/open-source-licenses",
     openLabel: "Open Page",
-    openHref: "https://platforms.asbily.com/expense-tracker/open-source-licenses",
+    openHref: "https://apps.asbily.com/expense/open-source-licenses",
     sections: [
       {
         heading: "Plus Jakarta Sans (SIL OFL 1.1)",
@@ -11931,9 +12214,11 @@ function openAboutDoc(key) {
   if (doc.openHref.startsWith("mailto:")) {
     openLink.removeAttribute("target");
     openLink.removeAttribute("rel");
+    openLink.onclick = null;
   } else {
     openLink.target = "_blank";
     openLink.rel = "noopener noreferrer";
+    openLink.onclick = (ev) => openExternalStoreUrl(ev, doc.openHref);
   }
 
   openSheet("aboutDocSheetScrim");
@@ -12078,7 +12363,7 @@ function renderHelp() {
    ========================================================================== */
 function getSharePayload() {
   const title = "Asbily Expense Tracker";
-  const url = ASBILY_APP_STORE_URL;
+  const url = ASBILY_APP_PAGE;
   const text = `Track daily expenses, manage wallets, loans, and savings goals privately with Asbily Expense Tracker (v${APP_VERSION}).`;
   return {
     title,
@@ -12209,6 +12494,7 @@ function saveUpdateStateCache() {
       status: appUpdateState.status,
       latestVersion: appUpdateState.latestVersion,
       notes: appUpdateState.notes,
+      storeUrl: appUpdateState.storeUrl || ASBILY_APP_STORE_URL,
       downloadUrl: appUpdateState.downloadUrl,
       publishedAt: appUpdateState.publishedAt,
       source: appUpdateState.source,
@@ -12222,19 +12508,61 @@ function safeHttpsUrl(rawUrl) {
   return /^https:\/\//i.test(s) ? s : "";
 }
 
+function openExternalStoreUrl(event, rawUrl) {
+  const targetUrl = safeHttpsUrl(rawUrl) || ASBILY_APP_STORE_URL;
+  try {
+    const bridge = getAndroidBridge();
+    if (bridge && typeof bridge.openExternalUrl === "function") {
+      if (event && typeof event.preventDefault === "function") event.preventDefault();
+      bridge.openExternalUrl(targetUrl);
+      return false;
+    }
+  } catch {}
+  return true;
+}
+
+function maybeAutoShowUpdatePopup(version) {
+  const ver = normalizeSemverStr(version);
+  if (!ver || compareSemver(ver, APP_VERSION) <= 0) return;
+  let promptedSessionVer = autoPromptedUpdateVer;
+  try {
+    promptedSessionVer = sessionStorage.getItem("asbily_update_prompted_ver") || promptedSessionVer;
+  } catch {}
+  if (promptedSessionVer && compareSemver(promptedSessionVer, ver) >= 0) return;
+
+  const pinLocked = document.getElementById("pinLockScreen")?.classList.contains("active");
+  if (pinLocked) {
+    pendingAutoUpdateVersion = ver;
+    return;
+  }
+  if (document.getElementById("updateSheetScrim")?.classList.contains("open")) {
+    autoPromptedUpdateVer = ver;
+    try { sessionStorage.setItem("asbily_update_prompted_ver", ver); } catch {}
+    renderAppUpdateSheet();
+    return;
+  }
+  if (getTopOpenSheetId() || activeFileOp) return;
+
+  autoPromptedUpdateVer = ver;
+  try { sessionStorage.setItem("asbily_update_prompted_ver", ver); } catch {}
+  openAppUpdateSheet(false);
+}
+
 function normalizeUpdateCandidate(raw, defaultSource) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   if (raw.packageName && String(raw.packageName).trim() !== APP_PACKAGE) return null;
   const ver = normalizeSemverStr(raw.version || raw.latestVersion || raw.versionName || raw.tag_name || raw.name || "");
   if (!ver) return null;
+  const storeUrl = safeHttpsUrl(raw.storeUrl || raw.appStoreUrl || raw.store_url || raw.asbilyStoreUrl || "") || ASBILY_APP_STORE_URL;
   const candidateUrl = raw.downloadUrl || raw.download_url || raw.apkUrl || raw.apk_url || raw.url || raw.link || "";
-  const safeUrl = safeHttpsUrl(candidateUrl) || ASBILY_APP_PAGE;
+  const safeUrl = safeHttpsUrl(candidateUrl) || storeUrl;
   const rawNotes = raw.notes ?? raw.releaseNotes ?? raw.release_notes ?? raw.changelog ?? raw.whatsNew ?? raw.description ?? "";
   const notes = (Array.isArray(rawNotes) ? rawNotes.map(x => String(x || "").trim()).filter(Boolean).join("\n") : String(rawNotes || "")).trim().slice(0, 1200);
   const pubRaw = String(raw.publishedAt || raw.published_at || raw.updatedAt || raw.updated_at || raw.releaseDate || raw.date || "").slice(0, 10);
   return {
     version: ver,
     notes,
+    storeUrl,
     downloadUrl: safeUrl,
     publishedAt: pubRaw,
     source: defaultSource || "Asbily Server"
@@ -12299,13 +12627,15 @@ window.setRemoteAppUpdate = function (source, raw) {
   if (!remoteFirebaseUpdate || compareSemver(item.version, remoteFirebaseUpdate.version) >= 0) {
     remoteFirebaseUpdate = item;
   }
-  if (compareSemver(item.version, APP_VERSION) > 0) {
+  const isNewerRemote = compareSemver(item.version, APP_VERSION) > 0;
+  if (isNewerRemote) {
     appUpdateState = {
       ...appUpdateState,
       checking: false,
       status: "available",
       latestVersion: item.version,
       notes: item.notes,
+      storeUrl: item.storeUrl || ASBILY_APP_STORE_URL,
       downloadUrl: item.downloadUrl,
       publishedAt: item.publishedAt,
       source: item.source,
@@ -12319,6 +12649,7 @@ window.setRemoteAppUpdate = function (source, raw) {
       status: "latest",
       latestVersion: item.version,
       notes: item.notes,
+      storeUrl: item.storeUrl || ASBILY_APP_STORE_URL,
       downloadUrl: item.downloadUrl,
       publishedAt: item.publishedAt,
       source: item.source,
@@ -12331,6 +12662,8 @@ window.setRemoteAppUpdate = function (source, raw) {
   updateNotificationBadge();
   if (document.getElementById("updateSheetScrim")?.classList.contains("open")) {
     renderAppUpdateSheet();
+  } else if (isNewerRemote) {
+    maybeAutoShowUpdatePopup(item.version);
   }
 };
 
@@ -12460,7 +12793,11 @@ function renderAppUpdateSheet() {
     summary = st.errorMsg || "Unable to connect to the update server right now. Please try again in a moment.";
   }
 
-  const downloadHref = safeHttpsUrl(st.downloadUrl) || ASBILY_APP_STORE_URL;
+  const directHref = safeHttpsUrl(st.downloadUrl);
+  const storeHref = safeHttpsUrl(st.storeUrl)
+    || (/appstore\.asbily\.com/i.test(directHref) ? directHref : "")
+    || ASBILY_APP_STORE_URL;
+  const hasDistinctDirect = Boolean(directHref && directHref !== storeHref && directHref !== ASBILY_APP_PAGE);
   const cleanSource = st.source && !/github/i.test(st.source) ? st.source : "";
   const latestLabel = st.checking
     ? "Checking..."
@@ -12509,15 +12846,20 @@ function renderAppUpdateSheet() {
 
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       ${hasNew ? `
-        <a class="m3-btn-filled ripple-host" style="flex:1;min-width:160px;text-decoration:none" href="${esc(downloadHref)}" target="_blank" rel="noopener noreferrer">
+        <a class="m3-btn-filled ripple-host" style="flex:1;min-width:190px;text-decoration:none" href="${esc(storeHref)}" target="_blank" rel="noopener noreferrer" onclick="return openExternalStoreUrl(event, this.href)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download v${esc(st.latestVersion)}
+          Update on Asbily App Store
         </a>
-      ` : st.status === "unavailable" ? `
-        <a class="m3-btn-outlined ripple-host" style="flex:1;min-width:140px;text-decoration:none" href="${esc(ASBILY_APP_STORE_URL)}" target="_blank" rel="noopener noreferrer">
-          Open Asbily Store
+        ${hasDistinctDirect ? `
+          <a class="m3-btn-outlined ripple-host" style="flex:1;min-width:130px;text-decoration:none" href="${esc(directHref)}" target="_blank" rel="noopener noreferrer" onclick="return openExternalStoreUrl(event, this.href)">
+            Direct Download
+          </a>
+        ` : ""}
+      ` : `
+        <a class="m3-btn-outlined ripple-host" style="flex:1;min-width:150px;text-decoration:none" href="${esc(storeHref)}" target="_blank" rel="noopener noreferrer" onclick="return openExternalStoreUrl(event, this.href)">
+          Asbily App Store
         </a>
-      ` : ""}
+      `}
       <button type="button" class="${hasNew ? "m3-btn-outlined" : "m3-btn-filled"} ripple-host" style="flex:1;min-width:130px" onclick="checkForAppUpdates(true)" ${st.checking ? "disabled" : ""}>
         <svg class="${st.checking ? "spin-icon" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
         ${st.checking ? "Checking..." : (st.status === "unavailable" || st.status === "offline" ? "Try Again" : (hasNew ? "Re-check" : "Check for Updates"))}
@@ -12537,6 +12879,7 @@ async function checkForAppUpdates(manual = true) {
       status: hasCachedNewer ? "available" : "offline",
       latestVersion: hasCachedNewer ? remoteFirebaseUpdate.version : "",
       notes: hasCachedNewer ? remoteFirebaseUpdate.notes : "",
+      storeUrl: hasCachedNewer ? (remoteFirebaseUpdate.storeUrl || ASBILY_APP_STORE_URL) : ASBILY_APP_STORE_URL,
       downloadUrl: hasCachedNewer ? remoteFirebaseUpdate.downloadUrl : "",
       publishedAt: hasCachedNewer ? remoteFirebaseUpdate.publishedAt : "",
       source: hasCachedNewer ? remoteFirebaseUpdate.source : "",
@@ -12570,7 +12913,7 @@ async function checkForAppUpdates(manual = true) {
 
   let serverResponded = Boolean(remoteFirebaseUpdate);
 
-  // 1. Primary official endpoint: https://platforms.asbily.com/expense-tracker/updates.json
+  // 1. Primary official endpoint: https://apps.asbily.com/expense/updates.json
   const webJsonRes = await fetchJsonWithTimeout(ASBILY_UPDATES_JSON_URL, { cache: "no-store" }, 6500);
   if (webJsonRes.ok) {
     serverResponded = true;
@@ -12612,6 +12955,7 @@ async function checkForAppUpdates(manual = true) {
       status: "unavailable",
       latestVersion: "",
       notes: "",
+      storeUrl: ASBILY_APP_STORE_URL,
       downloadUrl: ASBILY_APP_STORE_URL,
       publishedAt: "",
       source: "",
@@ -12631,6 +12975,7 @@ async function checkForAppUpdates(manual = true) {
       status: "latest",
       latestVersion: APP_VERSION,
       notes: "",
+      storeUrl: ASBILY_APP_STORE_URL,
       downloadUrl: ASBILY_APP_STORE_URL,
       publishedAt: "",
       source: "Asbily Official",
@@ -12651,6 +12996,7 @@ async function checkForAppUpdates(manual = true) {
     status: isNewer ? "available" : "latest",
     latestVersion: best.version,
     notes: best.notes,
+    storeUrl: best.storeUrl || ASBILY_APP_STORE_URL,
     downloadUrl: best.downloadUrl,
     publishedAt: best.publishedAt,
     source: best.source,
@@ -12663,6 +13009,8 @@ async function checkForAppUpdates(manual = true) {
   renderAppUpdateSheet();
   if (manual) {
     showSnackbar(isNewer ? `New update available: v${best.version}` : `You are up to date (v${APP_VERSION})`);
+  } else if (isNewer) {
+    maybeAutoShowUpdatePopup(best.version);
   }
 }
 
@@ -12675,9 +13023,42 @@ function openAppUpdateSheet(autoCheck = true) {
   }
 }
 
+function initOnlineEnhancementsOnce() {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+  if (!window.__asbilyFontsLoaded && document.head) {
+    window.__asbilyFontsLoaded = true;
+    const fontLink = document.createElement("link");
+    fontLink.rel = "stylesheet";
+    fontLink.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap";
+    document.head.appendChild(fontLink);
+  }
+  if (!window.__asbilyGtagLoaded && document.head && !window.Android) {
+    window.__asbilyGtagLoaded = true;
+    window.gtag("js", new Date());
+    window.gtag("config", "G-T9972RSGEB");
+    const gs = document.createElement("script");
+    gs.async = true;
+    gs.src = "https://www.googletagmanager.com/gtag/js?id=G-T9972RSGEB";
+    document.head.appendChild(gs);
+  }
+}
+
+window.onAndroidNetworkRestored = function () {
+  syncOfflineBanner();
+  initOnlineEnhancementsOnce();
+  syncHtmlAdsterraBanner(false);
+  if (typeof window.bootFirebaseCloudListeners === "function") {
+    window.bootFirebaseCloudListeners();
+  }
+  if (appUpdateState && (appUpdateState.status === "idle" || appUpdateState.status === "offline")) {
+    checkForAppUpdates(false);
+  }
+};
+
 /* ==========================================================================
    BOOT SEQUENCE
    ========================================================================== */
+seedPersistedJsonCache();
 renderSettingsUI();
 syncOfflineBanner();
 syncUpdateStatusLabels();
@@ -12686,22 +13067,86 @@ syncAndroidAdPreferences();
 initHtmlAdsterraBannerWatcher();
 renderAll();
 handleLaunchShortcuts();
-notifyMobileForFinancialState({ includeRecurring: true });
-window.addEventListener("scroll", scheduleMoreMrecSync, { passive: true });
-window.addEventListener("resize", scheduleMoreMrecSync, { passive: true });
-window.addEventListener("offline", () => syncHtmlAdsterraBanner(true));
+try {
+  if (window.Android && typeof window.Android.onWebAppReady === "function") {
+    window.Android.onWebAppReady();
+  }
+} catch {}
 setTimeout(() => {
+  notifyMobileForFinancialState({ includeRecurring: true });
+}, 120);
+window.addEventListener("resize", scheduleMoreMrecSync, { passive: true });
+window.addEventListener("offline", () => {
+  syncOfflineBanner();
+  syncHtmlAdsterraBanner(true);
+  if (typeof window.__setFirestoreNetworkEnabled === "function") {
+    window.__setFirestoreNetworkEnabled(false);
+  }
+});
+window.addEventListener("online", window.onAndroidNetworkRestored);
+setTimeout(() => {
+  initOnlineEnhancementsOnce();
   if (typeof navigator === "undefined" || navigator.onLine !== false) {
     checkForAppUpdates(false);
   }
-}, 1800);
+}, 1400);
 </script>
-<script type="module">
-  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-  import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
-  import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+<script>
+window.__asbilyFirebaseBooted = false;
+window.__asbilyFirestoreListenersAttached = false;
+window.__asbilyFirestoreInstance = null;
+window.__asbilyFirestoreMod = null;
 
+window.__setFirestoreNetworkEnabled = function (enabled) {
+  const fs = window.__asbilyFirestoreInstance;
+  const fsMod = window.__asbilyFirestoreMod;
+  if (!fs || !fsMod) return;
   try {
+    if (enabled) {
+      fsMod.enableNetwork(fs).catch(() => {});
+    } else {
+      fsMod.disableNetwork(fs).catch(() => {});
+    }
+  } catch {}
+};
+
+async function probeFirestoreRestDoc(collectionName) {
+  if (typeof fetch !== "function" || typeof AbortController === "undefined") return { reachable: false, docs: [] };
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3500);
+  try {
+    const res = await fetch(
+      `https://firestore.googleapis.com/v1/projects/asbily/databases/(default)/documents/${collectionName}?pageSize=30`,
+      { cache: "no-store", signal: ctrl.signal }
+    );
+    clearTimeout(timer);
+    if (!res.ok) return { reachable: res.status === 403, docs: [] };
+    const json = await res.json();
+    const docs = Array.isArray(json && json.documents) ? json.documents : [];
+    return { reachable: true, docs };
+  } catch {
+    clearTimeout(timer);
+    return { reachable: false, docs: [] };
+  }
+}
+
+window.bootFirebaseCloudListeners = async function () {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+  if (window.__asbilyFirebaseBooted) {
+    window.__setFirestoreNetworkEnabled(true);
+    if (!window.__asbilyFirestoreListenersAttached) {
+      attachFirestoreIfReachable(window.__asbilyFirebaseApp || null);
+    }
+    return;
+  }
+  window.__asbilyFirebaseBooted = true;
+  // Fetch Firestore REST notifications/update immediately without waiting on gstatic ESM imports
+  const restCheckPromise = attachFirestoreIfReachable(null);
+  try {
+    const [appMod, rtdbMod] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js")
+    ]);
     const firebaseConfig = {
       apiKey: "AIzaSyBEM8rdehJptLvTWakv2_0er-NbXZCqglc",
       authDomain: "asbily.firebaseapp.com",
@@ -12713,13 +13158,14 @@ setTimeout(() => {
       measurementId: "G-BKZHRNSFY6"
     };
 
-    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    const app = appMod.getApps().length ? appMod.getApps()[0] : appMod.initializeApp(firebaseConfig);
     window.asbilyFirebaseApp = app;
+    window.__asbilyFirebaseApp = app;
 
     // 1. Realtime Database listeners (/notifications & /app_update)
     try {
-      const rtdb = getDatabase(app);
-      onValue(ref(rtdb, "notifications"), (snapshot) => {
+      const rtdb = rtdbMod.getDatabase(app);
+      rtdbMod.onValue(rtdbMod.ref(rtdb, "notifications"), (snapshot) => {
         const val = snapshot.val();
         const items = [];
         if (val && typeof val === "object") {
@@ -12736,7 +13182,7 @@ setTimeout(() => {
         }
       }, () => {});
 
-      onValue(ref(rtdb, "app_update"), (snapshot) => {
+      rtdbMod.onValue(rtdbMod.ref(rtdb, "app_update"), (snapshot) => {
         const val = snapshot.val();
         if (val && typeof val === "object" && typeof window.setRemoteAppUpdate === "function") {
           window.setRemoteAppUpdate("rtdb", val);
@@ -12744,29 +13190,82 @@ setTimeout(() => {
       }, () => {});
     } catch {}
 
-    // 2. Cloud Firestore listeners (collection "notifications" & "app_update")
-    try {
-      const fs = getFirestore(app);
-      onSnapshot(collection(fs, "notifications"), (snap) => {
-        const items = [];
-        snap.forEach((docSnap) => {
-          items.push({ id: docSnap.id, data: docSnap.data() });
-        });
-        if (typeof window.setFirebaseNotifications === "function") {
-          window.setFirebaseNotifications("firestore", items);
-        }
-      }, () => {});
+    // 2. Cloud Firestore listeners only if Firestore backend is reachable (avoids 10s WebChannel timeout error)
+    await restCheckPromise;
+    await attachFirestoreIfReachable(app);
+  } catch {
+    await restCheckPromise;
+    window.__asbilyFirebaseBooted = false;
+  }
+};
 
-      onSnapshot(collection(fs, "app_update"), (snap) => {
-        snap.forEach((docSnap) => {
-          const data = docSnap.data();
-          if (data && typeof window.setRemoteAppUpdate === "function") {
-            window.setRemoteAppUpdate("firestore", data);
-          }
+async function attachFirestoreIfReachable(app) {
+  if (window.__asbilyFirestoreListenersAttached) return;
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+  try {
+    const [notifProbe, updateProbe] = await Promise.all([
+      probeFirestoreRestDoc("notifications"),
+      probeFirestoreRestDoc("app_update")
+    ]);
+    if (!notifProbe.reachable && !updateProbe.reachable) return;
+
+    if (typeof parseFirestoreDocFields === "function") {
+      if (notifProbe.docs.length && typeof window.setFirebaseNotifications === "function") {
+        const restItems = notifProbe.docs.map(doc => {
+          const id = String(doc?.name || "").split("/").pop() || uid("fsn");
+          return { id, data: parseFirestoreDocFields(doc?.fields) };
         });
-      }, () => {});
-    } catch {}
+        window.setFirebaseNotifications("firestore", restItems);
+      }
+      if (updateProbe.docs.length && typeof window.setRemoteAppUpdate === "function") {
+        updateProbe.docs.forEach(doc => {
+          window.setRemoteAppUpdate("firestore", parseFirestoreDocFields(doc?.fields));
+        });
+      }
+    }
+
+    if (!app) return;
+
+    const fsMod = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+    window.__asbilyFirestoreMod = fsMod;
+    if (typeof fsMod.setLogLevel === "function") {
+      fsMod.setLogLevel("silent");
+    }
+    let fs;
+    try {
+      fs = fsMod.initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+    } catch {
+      fs = fsMod.getFirestore(app);
+    }
+    window.__asbilyFirestoreInstance = fs;
+    window.__asbilyFirestoreListenersAttached = true;
+
+    fsMod.onSnapshot(fsMod.collection(fs, "notifications"), (snap) => {
+      const items = [];
+      snap.forEach((docSnap) => {
+        items.push({ id: docSnap.id, data: docSnap.data() });
+      });
+      if (typeof window.setFirebaseNotifications === "function") {
+        window.setFirebaseNotifications("firestore", items);
+      }
+    }, () => {});
+
+    fsMod.onSnapshot(fsMod.collection(fs, "app_update"), (snap) => {
+      snap.forEach((docSnap) => {
+        const data = docSnap.data();
+        if (data && typeof window.setRemoteAppUpdate === "function") {
+          window.setRemoteAppUpdate("firestore", data);
+        }
+      });
+    }, () => {});
   } catch {}
+}
+
+setTimeout(() => {
+  if (typeof navigator === "undefined" || navigator.onLine !== false) {
+    window.bootFirebaseCloudListeners();
+  }
+}, 1000);
 </script>
 </body>
 </html>

@@ -24,6 +24,8 @@ class AsbilyFirebaseMessagingService : FirebaseMessagingService() {
         const val LEGACY_CHANNEL_ID = "asbily_alerts"
         const val NOTIF_CHANNEL_ID = "asbily_alerts_v2"
         const val NOTIF_CHANNEL_NAME = "Asbily Reminders & Alerts"
+        const val EXTRA_NOTIF_VIEW = "asbily_notif_view"
+        const val EXTRA_NOTIF_ACTION = "asbily_notif_action"
     }
 
     override fun onNewToken(token: String) {
@@ -50,7 +52,9 @@ class AsbilyFirebaseMessagingService : FirebaseMessagingService() {
             return
         }
 
-        showFcmNotification(title, body)
+        val view = remoteMessage.data["view"]?.trim().orEmpty()
+        val action = remoteMessage.data["action"]?.trim().orEmpty()
+        showFcmNotification(title, body, view, action)
     }
 
     private fun ensureNotificationChannel() {
@@ -79,7 +83,7 @@ class AsbilyFirebaseMessagingService : FirebaseMessagingService() {
         }
     }
 
-    private fun showFcmNotification(title: String, body: String) {
+    private fun showFcmNotification(title: String, body: String, view: String, action: String) {
         ensureNotificationChannel()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -89,11 +93,14 @@ class AsbilyFirebaseMessagingService : FirebaseMessagingService() {
             return
         }
 
+        val notifId = ((System.currentTimeMillis() xor title.hashCode().toLong()) and 0x7FFFFFFFL).toInt().coerceAtLeast(1)
         val tapIntent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            if (view.isNotBlank()) putExtra(EXTRA_NOTIF_VIEW, view)
+            if (action.isNotBlank()) putExtra(EXTRA_NOTIF_ACTION, action)
         }
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        val pendingIntent = PendingIntent.getActivity(this, 0, tapIntent, flags)
+        val pendingIntent = PendingIntent.getActivity(this, notifId, tapIntent, flags)
         val soundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
 
         val notification = NotificationCompat.Builder(this, NOTIF_CHANNEL_ID)
@@ -108,7 +115,6 @@ class AsbilyFirebaseMessagingService : FirebaseMessagingService() {
             .setContentIntent(pendingIntent)
             .build()
 
-        val notifId = (System.currentTimeMillis() and 0x7FFFFFFF).toInt()
         NotificationManagerCompat.from(this).notify(notifId, notification)
     }
 }

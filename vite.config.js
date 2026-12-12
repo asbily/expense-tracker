@@ -13,6 +13,9 @@ function copyLogoPlugin() {
       if (fs.existsSync('app-ads.txt')) {
         fs.copyFileSync('app-ads.txt', path.join(outDir, 'app-ads.txt'));
       }
+      if (fs.existsSync('updates.json')) {
+        fs.copyFileSync('updates.json', path.join(outDir, 'updates.json'));
+      }
     }
   };
 }
