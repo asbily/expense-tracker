@@ -70,12 +70,33 @@ jobs:
           gradle -p android assembleDebug assembleRelease --no-daemon --stacktrace --console=plain 2>&1 | tee /tmp/gradle-build.log
           GRADLE_STATUS=$?
           if [ $GRADLE_STATUS -ne 0 ]; then
-            {
-              echo "### Gradle Build Failure Log (last 80 lines)"
-              echo '```text'
-              tail -n 80 /tmp/gradle-build.log
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
+            python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          with open("/tmp/gradle-build.log", "r", encoding="utf-8", errors="replace") as f:
+              lines = f.read().splitlines()
+          body = []
+          failed_idxs = [i for i, l in enumerate(lines) if " FAILED" in l and l.startswith("> Task ")]
+          for idx in failed_idxs:
+              body.extend(lines[max(0, idx - 25):idx + 1])
+              body.append("---")
+          fail_start = next((i for i, l in enumerate(lines) if l.startswith("FAILURE: Build failed")), None)
+          if fail_start is not None:
+              for i in range(fail_start, len(lines)):
+                  if lines[i].startswith("* Try:") or lines[i].startswith("* Exception is:"):
+                      break
+                  body.append(lines[i])
+          for i, l in enumerate(lines):
+              if l.lstrip().startswith("Caused by:"):
+                  body.append(l)
+                  for j in range(i + 1, min(len(lines), i + 8)):
+                      if not lines[j].strip().startswith("at org.gradle."):
+                          body.append(lines[j])
+          if not body:
+              body.extend(lines[-80:])
+          print("### Gradle Build Failure Details")
+          print("```text")
+          print("\n".join(body[:120]))
+          print("```")
+          PY
             exit $GRADLE_STATUS
           fi
 
