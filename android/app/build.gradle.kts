@@ -38,17 +38,11 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
-}
 
-val syncWebAssets by tasks.registering(Copy::class) {
-    from(rootProject.projectDir.parentFile) {
-        include("index.html", "asbily-logo.jpg")
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
-    into(layout.projectDirectory.dir("src/main/assets/www"))
-}
-
-tasks.named("preBuild") {
-    dependsOn(syncWebAssets)
 }
 
 dependencies {

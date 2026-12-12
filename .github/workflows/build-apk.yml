@@ -65,7 +65,19 @@ jobs:
 
       - name: Build Debug & Release APKs
         run: |
-          gradle -p android assembleDebug assembleRelease --no-daemon --stacktrace
+          set +e
+          set -o pipefail
+          gradle -p android assembleDebug assembleRelease --no-daemon --stacktrace --console=plain 2>&1 | tee /tmp/gradle-build.log
+          GRADLE_STATUS=$?
+          if [ $GRADLE_STATUS -ne 0 ]; then
+            {
+              echo "### Gradle Build Failure Log (last 80 lines)"
+              echo '```text'
+              tail -n 80 /tmp/gradle-build.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit $GRADLE_STATUS
+          fi
 
       - name: Prepare APK outputs
         env:

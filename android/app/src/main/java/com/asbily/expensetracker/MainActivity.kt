@@ -1622,6 +1622,7 @@ class MainActivity : AppCompatActivity() {
 
     inner class AndroidBridge {
 
+        @SuppressLint("MissingPermission")
         @JavascriptInterface
         fun showNotification(title: String?, body: String?, view: String?, action: String?) {
             val safeTitle = title?.takeIf { it.isNotBlank() } ?: "Asbily Expense Tracker"

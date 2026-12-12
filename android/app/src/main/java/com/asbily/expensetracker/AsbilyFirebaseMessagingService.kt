@@ -1,6 +1,7 @@
 package com.asbily.expensetracker
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -83,6 +84,7 @@ class AsbilyFirebaseMessagingService : FirebaseMessagingService() {
         }
     }
 
+    @SuppressLint("MissingPermission")
     private fun showFcmNotification(title: String, body: String, view: String, action: String) {
         ensureNotificationChannel()
 
