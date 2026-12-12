@@ -67,10 +67,11 @@ jobs:
         run: |
           set +e
           set -o pipefail
-          gradle -p android assembleDebug assembleRelease --no-daemon --stacktrace --console=plain 2>&1 | tee /tmp/gradle-build.log
+          gradle -p android assembleDebug assembleRelease --no-daemon --console=plain 2>&1 | tee /tmp/gradle-build.log
           GRADLE_STATUS=$?
           if [ $GRADLE_STATUS -ne 0 ]; then
-            python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+            python3 - <<'PY'
+          import os
           with open("/tmp/gradle-build.log", "r", encoding="utf-8", errors="replace") as f:
               lines = f.read().splitlines()
           body = []
@@ -87,15 +88,17 @@ jobs:
           for i, l in enumerate(lines):
               if l.lstrip().startswith("Caused by:"):
                   body.append(l)
-                  for j in range(i + 1, min(len(lines), i + 8)):
-                      if not lines[j].strip().startswith("at org.gradle."):
-                          body.append(lines[j])
           if not body:
               body.extend(lines[-80:])
-          print("### Gradle Build Failure Details")
-          print("```text")
-          print("\n".join(body[:120]))
-          print("```")
+          summary_text = "\n".join(body[:120])
+          first_err = next((l.strip() for l in body if l.strip().startswith("> ") or l.strip().startswith("Execution failed")), "Gradle build failed")
+          print(f"::error title=Gradle Build Failure::{first_err}")
+          print("\n=== EXTRACTED GRADLE FAILURE ===")
+          print(summary_text)
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as sf:
+                  sf.write("### Gradle Build Failure Details\n```text\n" + summary_text + "\n```\n")
           PY
             exit $GRADLE_STATUS
           fi
